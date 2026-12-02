@@ -67,59 +67,29 @@ function initNav() {
 {%- if site.search_enabled != false %}
 // Site search
 
-// Japanese (fork): split CJK runs into overlapping bigrams so that words without
-// spaces can be found; other text is split on whitespace as before.
-function cbJaSetup() {
-  var cjk = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]/;
-  var base = lunr.tokenizer;
-  var tok = function (obj, metadata) {
-    if (obj == null || obj == undefined) { return []; }
-    if (Array.isArray(obj)) { return base(obj, metadata); }
-    var str = obj.toString().normalize('NFKC').toLowerCase();
-    var tokens = [];
-    var re = /[\s\/]+/g, start = 0, m;
-    var pushWord = function (w, at) {
-      if (!w) { return; }
-      var i = 0;
-      while (i < w.length) {
-        if (cjk.test(w[i])) {
-          var j = i;
-          while (j < w.length && cjk.test(w[j])) { j++; }
-          var run = w.slice(i, j);
-          if (run.length === 1) {
-            tokens.push(new lunr.Token(run, lunr.utils.clone(metadata || {})));
-            tokens[tokens.length - 1].metadata.position = [at + i, 1];
-          } else {
-            for (var k = 0; k < run.length - 1; k++) {
-              var t = new lunr.Token(run.slice(k, k + 2), lunr.utils.clone(metadata || {}));
-              t.metadata.position = [at + i + k, 2];
-              tokens.push(t);
-            }
-          }
-          i = j;
-        } else {
-          var j2 = i;
-          while (j2 < w.length && !cjk.test(w[j2])) { j2++; }
-          var t2 = new lunr.Token(w.slice(i, j2), lunr.utils.clone(metadata || {}));
-          t2.metadata.position = [at + i, j2 - i];
-          tokens.push(t2);
-          i = j2;
-        }
-      }
-    };
-    while ((m = re.exec(str)) !== null) { pushWord(str.slice(start, m.index), start); start = re.lastIndex; }
-    pushWord(str.slice(start), start);
-    tokens.forEach(function (t, n) { t.metadata.index = n; });
-    return tokens;
+// Japanese (fork): search with cjk_index (https://github.com/nakamura196/cjk_index).
+// _plugins/cjk_index_ja.rb indexes the sections of search-data.ja.json, so the
+// refs of the index are keys of that file. Matching is exact substring with
+// variant folding (圖/図, katakana/hiragana, 々); highlights come from cjk_index.
+function initSearchJa() {
+  var script = document.createElement('script');
+  script.src = '{{ "assets/cjk-index/cjk-index.js" | absolute_url }}';
+  script.onload = function () {
+    Promise.all([
+      CJKIndex.load('{{ "assets/cjk-index/search.ja.json" | absolute_url }}'),
+      fetch('{{ "assets/js/search-data.ja.json" | absolute_url }}').then(function (res) { return res.json(); })
+    ]).then(function (loaded) {
+      searchLoaded(loaded[0], loaded[1], true);
+    }).catch(function (err) { console.log(err); });
   };
-  tok.separator = base.separator;
-  lunr.tokenizer = tok;
+  document.head.appendChild(script);
 }
 
 function initSearch() {
-  var request = new XMLHttpRequest();
   var isJa = (document.documentElement.lang || '').indexOf('ja') === 0;
-  request.open('GET', isJa ? '{{ "assets/js/search-data.ja.json" | absolute_url }}' : '{{ "assets/js/search-data.json" | absolute_url }}', true);
+  if (isJa) { initSearchJa(); return; }
+  var request = new XMLHttpRequest();
+  request.open('GET', '{{ "assets/js/search-data.json" | absolute_url }}', true);
 
   request.onload = function(){
     if (request.status >= 200 && request.status < 400) {
@@ -127,14 +97,7 @@ function initSearch() {
       
       lunr.tokenizer.separator = {{ site.search.tokenizer_separator | default: site.search_tokenizer_separator | default: "/[\s\-/]+/" }}
 
-      if (isJa) { cbJaSetup(); }
-
       var index = lunr(function(){
-        if (isJa) {
-          // Japanese (fork): no stemming/trimming; CJK runs are indexed as bigrams.
-          this.pipeline.reset();
-          this.searchPipeline.reset();
-        }
         this.ref('id');
         this.field('title', { boost: 200 });
         this.field('content', { boost: 2 });
@@ -168,7 +131,7 @@ function initSearch() {
   request.send();
 }
 
-function searchLoaded(index, docs) {
+function searchLoaded(index, docs, cjk) {
   var index = index;
   var docs = docs;
   var searchInput = document.getElementById('search-input');
@@ -203,6 +166,22 @@ function searchLoaded(index, docs) {
     currentInput = input;
     searchResults.innerHTML = '';
     if (input === '') {
+      return;
+    }
+
+    if (cjk) {
+      var hits = index.search(input);
+      if (hits.length == 0) {
+        var none = document.createElement('div');
+        none.classList.add('search-no-result');
+        none.innerText = '見つかりませんでした';
+        searchResults.appendChild(none);
+      } else {
+        var list = document.createElement('ul');
+        list.classList.add('search-results-list');
+        searchResults.appendChild(list);
+        hits.slice(0, 50).forEach(function (hit) { addResultJa(list, docs[hit.ref], input); });
+      }
       return;
     }
 
@@ -241,6 +220,56 @@ function searchLoaded(index, docs) {
       searchResults.appendChild(resultsList);
 
       addResults(resultsList, results, 0, 10, 100, currentSearchIndex);
+    }
+
+    // Japanese (fork): one result, highlighted by cjk_index (HTML-escaped).
+    function addResultJa(resultsList, entry, query) {
+      // search-data holds HTML text (&amp; etc.); cjk_index escapes on output.
+      var plain = function (html) { var t = document.createElement('textarea'); t.innerHTML = html; return t.value; };
+      var doc = { url: entry.url, relUrl: entry.relUrl, doc: plain(entry.doc), title: plain(entry.title), content: plain(entry.content) };
+      var item = document.createElement('li');
+      item.classList.add('search-results-list-item');
+      resultsList.appendChild(item);
+      var link = document.createElement('a');
+      link.classList.add('search-result');
+      link.setAttribute('href', doc.url);
+      item.appendChild(link);
+      var title = document.createElement('div');
+      title.classList.add('search-result-title');
+      link.appendChild(title);
+      var docDiv = document.createElement('div');
+      docDiv.classList.add('search-result-doc');
+      docDiv.innerHTML = '<svg viewBox="0 0 24 24" class="search-result-icon"><use xlink:href="#svg-doc"></use></svg>';
+      title.appendChild(docDiv);
+      var docTitle = document.createElement('div');
+      docTitle.classList.add('search-result-doc-title');
+      docDiv.appendChild(docTitle);
+      if (doc.doc != doc.title) {
+        docTitle.innerHTML = CJKIndex.highlight(doc.doc, query);
+        docDiv.classList.add('search-result-doc-parent');
+        var section = document.createElement('div');
+        section.classList.add('search-result-section');
+        section.innerHTML = CJKIndex.highlight(doc.title, query);
+        title.appendChild(section);
+      } else {
+        docTitle.innerHTML = CJKIndex.highlight(doc.title, query);
+      }
+      var excerpt = CJKIndex.excerpt(doc.content, query, 120);
+      if (excerpt.indexOf('<mark>') >= 0) {
+        var previews = document.createElement('div');
+        previews.classList.add('search-result-previews');
+        var preview = document.createElement('div');
+        preview.classList.add('search-result-preview');
+        preview.innerHTML = excerpt.replace(/<mark>/g, '<span class="search-result-highlight">').replace(/<\/mark>/g, '</span>');
+        previews.appendChild(preview);
+        link.appendChild(previews);
+      }
+      {%- if site.search.rel_url != false %}
+      var rel = document.createElement('span');
+      rel.classList.add('search-result-rel-url');
+      rel.innerText = doc.relUrl;
+      title.appendChild(rel);
+      {%- endif %}
     }
 
     function addResults(resultsList, results, start, batchSize, batchMillis, searchIndex) {
@@ -417,17 +446,13 @@ function searchLoaded(index, docs) {
       var index = start;
       for (var i in positions) {
         var position = positions[i];
-        // Bigram tokens (ja) overlap: draw only the part not drawn yet.
-        var from = Math.max(position[0], index);
-        var to = position[0] + position[1];
-        if (to <= from) continue;
         var span = document.createElement('span');
-        span.innerHTML = text.substring(index, from);
+        span.innerHTML = text.substring(index, position[0]);
         parent.appendChild(span);
-        index = to;
+        index = position[0] + position[1];
         var highlight = document.createElement('span');
         highlight.classList.add('search-result-highlight');
-        highlight.innerHTML = text.substring(from, index);
+        highlight.innerHTML = text.substring(position[0], index);
         parent.appendChild(highlight);
       }
       var span = document.createElement('span');
