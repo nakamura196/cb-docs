@@ -3,7 +3,11 @@ layout: table_wrappers
 ---
 <!DOCTYPE html>
 
-<html lang="{{ site.lang | default: 'en-US' }}">
+{%- assign page_lang = page.lang | default: 'en' -%}
+{%- assign ui = site.data.ui[page_lang] -%}
+{%- assign lang_pages = site.html_pages | where: 'lang', page_lang -%}
+{%- if page_lang == 'ja' -%}{%- assign alt_url = page.url | remove_first: '/ja' -%}{%- else -%}{%- assign alt_url = page.url | prepend: '/ja' -%}{%- endif -%}
+<html lang="{{ page_lang }}">
 {% include head.html %}
 <body>
   <div id="skip-to-content"><a href="#main-content">Skip to main content</a></div>
@@ -72,7 +76,7 @@ layout: table_wrappers
     </div>
     <nav role="navigation" aria-label="Main navigation menu" id="site-nav" class="site-nav">
       
-      {% include nav.html pages=site.html_pages %}
+      {% include nav.html pages=lang_pages %}
       
     </nav>
   </div>
@@ -81,8 +85,8 @@ layout: table_wrappers
       
       <div class="search">
         <div class="search-input-wrap">
-          <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search {{ site.title }}"
-            aria-label="Search {{ site.title }}" autocomplete="off">
+          <input type="text" id="search-input" class="search-input" tabindex="0" placeholder="{{ ui.search }}"
+            aria-label="{{ ui.search }}" autocomplete="off">
           <label for="search-input" class="search-label"><svg viewBox="0 0 24 24" class="search-icon">
               <use xlink:href="#svg-search"></use>
             </svg></label>
@@ -93,6 +97,9 @@ layout: table_wrappers
       {% if site.aux_links %}
       <nav aria-label="Auxiliary" class="aux-nav">
         <ul class="aux-nav-list">
+          <li class="aux-nav-list-item">
+            <a href="{{ alt_url | relative_url }}" class="site-button" lang="{% if page_lang == 'ja' %}en{% else %}ja{% endif %}" title="{{ ui.switch_title }}">{{ ui.switch_label }}</a>
+          </li>
           {% for link in site.aux_links %}
           <li class="aux-nav-list-item">
             <a href="{{ link.last }}" class="site-button" {% if site.aux_links_new_tab %} target="_blank"
@@ -106,7 +113,7 @@ layout: table_wrappers
       {% endif %}
     </div>
     <div id="main-content-wrap" class="main-content-wrap">
-      {% unless page.url == "/" %}
+      {% unless page.url == "/" or page.url == "/ja/" %}
       {% if page.parent %}
       {%- for node in pages_list -%}
       {%- if node.parent == nil -%}
@@ -137,13 +144,14 @@ layout: table_wrappers
       {% else %}
       <nav aria-label="Breadcrumb" class="breadcrumb-nav">
         <ol class="breadcrumb-nav-list">
-          <li class="breadcrumb-nav-list-item"><a href="{{ '/' | relative_url }}">CollectionBuilder Docs</a></li>
+          <li class="breadcrumb-nav-list-item"><a href="{% if page_lang == 'ja' %}{{ '/ja/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">{{ ui.docs_home }}</a></li>
           <li class="breadcrumb-nav-list-item"><span>{{ page.title }}</span></li>
         </ol>
       </nav>
       {% endif %}
       {% endunless %}
       <div id="main-content" class="main-content" role="main">
+        {% if ui.notice %}<p class="ja-notice text-small">{{ ui.notice }}</p>{% endif %}
         {% if site.heading_anchors != false %}
         {% include vendor/anchor_headings.html html=content beforeHeading="true" anchorBody="<svg viewBox=\"0 0 16 16\"
           aria-hidden=\"true\">
@@ -155,7 +163,7 @@ layout: table_wrappers
 
         {% if page.has_children == true and page.has_toc != false %}
         <hr>
-        <h2 class="text-delta">Table of contents</h2>
+        <h2 class="text-delta">{{ ui.toc }}</h2>
         <ul>
           {%- assign children_list = pages_list | where: "parent", page.title | where: "grand_parent", page.parent -%}
           {% for child in children_list %}
@@ -174,7 +182,7 @@ layout: table_wrappers
         <hr>
         <footer>
           {% if site.back_to_top %}
-          <p><a href="#top" id="back-to-top">{{ site.back_to_top_text }}</a></p>
+          <p><a href="#top" id="back-to-top">{{ ui.back_to_top }}</a></p>
           {% endif %}
 
           {{ footer_custom }}
@@ -196,10 +204,10 @@ layout: table_wrappers
             %}
             <p class="text-small text-grey-dk-000 mb-0">
               <a href="{{ site.gh_edit_repository }}/{{ site.gh_edit_view_mode }}/{{ site.gh_edit_branch }}{% if site.gh_edit_source %}/{{ site.gh_edit_source }}{% endif %}/{{ page.path }}"
-                id="edit-this-page">{{ site.gh_edit_link_text }}</a>
+                id="edit-this-page">{{ ui.edit }}</a>
             </p>
             {% endif %}
-            <p class="text-small text-grey-dk-100 mb-0">This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.</p>
+            <p class="text-small text-grey-dk-100 mb-0">{{ ui.theme_credit }}</p>
           </div>
           {% endif %}
         </footer>

@@ -1,0 +1,20 @@
+# UI strings per language (fork: Japanese translation). Keys used in _layouts/default.html.
+en:
+  search: "Search CollectionBuilder Documentation"
+  docs_home: "CollectionBuilder Docs"
+  toc: "Table of contents"
+  back_to_top: "Back to top"
+  edit: "Edit this page on GitHub"
+  theme_credit: 'This site uses <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a>, a documentation theme for Jekyll.'
+  switch_label: "日本語"
+  switch_title: "このページの日本語訳"
+ja:
+  search: "CollectionBuilder ドキュメントを検索"
+  docs_home: "CollectionBuilder ドキュメント"
+  toc: "目次"
+  back_to_top: "ページの先頭へ"
+  edit: "GitHub でこのページを編集"
+  theme_credit: 'このサイトは Jekyll のテーマ <a href="https://github.com/just-the-docs/just-the-docs">Just the Docs</a> を使っています。'
+  switch_label: "English"
+  switch_title: "Original English page"
+  notice: '<a href="https://collectionbuilder.github.io/cb-docs/">CollectionBuilder 公式ドキュメント</a>（英語）の非公式の日本語訳です。訳と、日本語・CJK の資料向けに足した節の責任は訳者（中村 覚、東京大学）にあります。内容が食い違うときは英語の原文が正です。'

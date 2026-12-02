@@ -67,9 +67,59 @@ function initNav() {
 {%- if site.search_enabled != false %}
 // Site search
 
+// Japanese (fork): split CJK runs into overlapping bigrams so that words without
+// spaces can be found; other text is split on whitespace as before.
+function cbJaSetup() {
+  var cjk = /[\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f]/;
+  var base = lunr.tokenizer;
+  var tok = function (obj, metadata) {
+    if (obj == null || obj == undefined) { return []; }
+    if (Array.isArray(obj)) { return base(obj, metadata); }
+    var str = obj.toString().normalize('NFKC').toLowerCase();
+    var tokens = [];
+    var re = /[\s\/]+/g, start = 0, m;
+    var pushWord = function (w, at) {
+      if (!w) { return; }
+      var i = 0;
+      while (i < w.length) {
+        if (cjk.test(w[i])) {
+          var j = i;
+          while (j < w.length && cjk.test(w[j])) { j++; }
+          var run = w.slice(i, j);
+          if (run.length === 1) {
+            tokens.push(new lunr.Token(run, lunr.utils.clone(metadata || {})));
+            tokens[tokens.length - 1].metadata.position = [at + i, 1];
+          } else {
+            for (var k = 0; k < run.length - 1; k++) {
+              var t = new lunr.Token(run.slice(k, k + 2), lunr.utils.clone(metadata || {}));
+              t.metadata.position = [at + i + k, 2];
+              tokens.push(t);
+            }
+          }
+          i = j;
+        } else {
+          var j2 = i;
+          while (j2 < w.length && !cjk.test(w[j2])) { j2++; }
+          var t2 = new lunr.Token(w.slice(i, j2), lunr.utils.clone(metadata || {}));
+          t2.metadata.position = [at + i, j2 - i];
+          tokens.push(t2);
+          i = j2;
+        }
+      }
+    };
+    while ((m = re.exec(str)) !== null) { pushWord(str.slice(start, m.index), start); start = re.lastIndex; }
+    pushWord(str.slice(start), start);
+    tokens.forEach(function (t, n) { t.metadata.index = n; });
+    return tokens;
+  };
+  tok.separator = base.separator;
+  lunr.tokenizer = tok;
+}
+
 function initSearch() {
   var request = new XMLHttpRequest();
-  request.open('GET', '{{ "assets/js/search-data.json" | absolute_url }}', true);
+  var isJa = (document.documentElement.lang || '').indexOf('ja') === 0;
+  request.open('GET', isJa ? '{{ "assets/js/search-data.ja.json" | absolute_url }}' : '{{ "assets/js/search-data.json" | absolute_url }}', true);
 
   request.onload = function(){
     if (request.status >= 200 && request.status < 400) {
@@ -77,7 +127,14 @@ function initSearch() {
       
       lunr.tokenizer.separator = {{ site.search.tokenizer_separator | default: site.search_tokenizer_separator | default: "/[\s\-/]+/" }}
 
+      if (isJa) { cbJaSetup(); }
+
       var index = lunr(function(){
+        if (isJa) {
+          // Japanese (fork): no stemming/trimming; CJK runs are indexed as bigrams.
+          this.pipeline.reset();
+          this.searchPipeline.reset();
+        }
         this.ref('id');
         this.field('title', { boost: 200 });
         this.field('content', { boost: 2 });

@@ -122,3 +122,14 @@ img {
     border-radius: $border-radius;
     box-shadow: 3px 3px 5px darkgrey;
 }
+
+// Japanese translation notice (fork)
+.ja-notice {
+  border-left: 4px solid #e0b000;
+  background: rgba(224, 176, 0, 0.08);
+  padding: 0.5rem 0.75rem;
+  margin-bottom: 1.5rem;
+}
+:lang(ja) .main-content {
+  line-height: 1.8;
+}

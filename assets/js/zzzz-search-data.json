@@ -4,7 +4,9 @@ permalink: /assets/js/search-data.json
 {
 {%- assign i = 0 -%}
 {%- assign pages_array = '' | split: '' -%}
-{%- assign pages_array = pages_array | push: site.html_pages -%}
+{%- assign search_lang = page.search_lang | default: 'en' -%}
+{%- assign lang_html_pages = site.html_pages | where: 'lang', search_lang -%}
+{%- assign pages_array = pages_array | push: lang_html_pages -%}
 {%- if site.just_the_docs.collections -%}
   {%- for collection_entry in site.just_the_docs.collections -%}
     {%- assign collection_key = collection_entry[0] -%}

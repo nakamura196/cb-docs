@@ -14,11 +14,13 @@
 # in the templates via {{ site.myvariable }}.
 title: CollectionBuilder Documentation
 description: documentation for CollectionBuilder, an open source tool for creating digital collection and exhibit websites that are driven by metadata and powered by modern static web technology.
-baseurl: /cb-docs # the subpath of your site, e.g. /blog
+baseurl: "" # cb.ldas.jp (fork). Upstream uses /cb-docs
+url: https://cb.ldas.jp
+lang: en
 #url: "https://collectionbuilder.github.io" # the base hostname & protocol for your site, e.g. http://example.com
 
 permalink: pretty
-exclude: ["Gemfile", "Gemfile.lock", "LICENSE.txt", "README.md", "Rakefile"]
+exclude: ["Gemfile", "Gemfile.lock", "LICENSE.txt", "README.md", "Rakefile", "build.local.zsh"]
 
 # Set a path/url to a logo that will be displayed instead of the title
 #logo: "/assets/images/just-the-docs.png"
@@ -81,8 +83,8 @@ last_edit_time_format: "%b %e %Y at %I:%M %p" # uses ruby's time format: https:/
 # Footer "Edit this page on GitHub" link text
 gh_edit_link: true # show or hide edit this page link
 gh_edit_link_text: "Edit this page on GitHub"
-gh_edit_repository: "https://github.com/collectionbuilder/cb-docs" # the github URL for your repo
-gh_edit_branch: "main" # the branch that your docs is served from
+gh_edit_repository: "https://github.com/nakamura196/cb-docs" # the github URL for your repo
+gh_edit_branch: "ja" # the branch that your docs is served from
 # gh_edit_source: docs # the source that your files originate from
 gh_edit_view_mode: "tree" # "tree" or "edit" if you want the user to jump into the editor immediately
 
@@ -100,9 +102,30 @@ plugins:
 # set defaults
 defaults:
   - scope:
+      path: ""
+    values:
+      lang: en
+  - scope:
       path: "docs/*"
     values:
       layout: "page"
+  # Japanese translation (fork): everything under ja/
+  - scope:
+      path: "ja"
+    values:
+      lang: ja
+  - scope:
+      path: "ja/docs/*"
+    values:
+      layout: "page"
+  - scope:
+      type: glossary-ja
+    values:
+      lang: ja
+  - scope:
+      type: change-log-ja
+    values:
+      lang: ja
   
 
 kramdown:
@@ -125,6 +148,10 @@ collections:
   glossary:
     sort_by: title
   change-log:
+    sort_by: release
+  glossary-ja:
+    sort_by: title
+  change-log-ja:
     sort_by: release
 
 # compress CSS output
