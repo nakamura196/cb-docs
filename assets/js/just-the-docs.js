@@ -417,13 +417,17 @@ function searchLoaded(index, docs) {
       var index = start;
       for (var i in positions) {
         var position = positions[i];
+        // Bigram tokens (ja) overlap: draw only the part not drawn yet.
+        var from = Math.max(position[0], index);
+        var to = position[0] + position[1];
+        if (to <= from) continue;
         var span = document.createElement('span');
-        span.innerHTML = text.substring(index, position[0]);
+        span.innerHTML = text.substring(index, from);
         parent.appendChild(span);
-        index = position[0] + position[1];
+        index = to;
         var highlight = document.createElement('span');
         highlight.classList.add('search-result-highlight');
-        highlight.innerHTML = text.substring(position[0], index);
+        highlight.innerHTML = text.substring(from, index);
         parent.appendChild(highlight);
       }
       var span = document.createElement('span');

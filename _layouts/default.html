@@ -6,7 +6,9 @@ layout: table_wrappers
 {%- assign page_lang = page.lang | default: 'en' -%}
 {%- assign ui = site.data.ui[page_lang] -%}
 {%- assign lang_pages = site.html_pages | where: 'lang', page_lang -%}
-{%- if page_lang == 'ja' -%}{%- assign alt_url = page.url | remove_first: '/ja' -%}{%- else -%}{%- assign alt_url = page.url | prepend: '/ja' -%}{%- endif -%}
+{%- if page_lang == 'ja' -%}{%- assign alt_url = page.url | remove_first: '/ja' -%}{%- assign alt_home = '/' -%}{%- else -%}{%- assign alt_url = page.url | prepend: '/ja' -%}{%- assign alt_home = '/ja/' -%}{%- endif -%}
+{%- assign alt_page = site.html_pages | where: 'url', alt_url | first -%}
+{%- unless alt_page -%}{%- assign alt_url = alt_home -%}{%- endunless -%}
 <html lang="{{ page_lang }}">
 {% include head.html %}
 <body>
