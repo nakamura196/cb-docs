@@ -24,7 +24,7 @@ lazyload: true
 - 各無料オープンソースソフトウェアの詳しいインストール手順については、以下のドキュメントへのリンクをクリックして確認してください。
 
     - [Git をインストールする](/ja/docs/software/git/)
-    - [GitHub Desktop をインストールする](/ja/docs/software/git/#install-github-desktop)
+    - [GitHub Desktop をインストールする](/ja/docs/software/git/#using-git-and-guis)
     - [Visual Studio Code (VS Code) をインストールする](/ja/docs/software/texteditor/)
     - [Ruby をインストールする](/ja/docs/software/ruby/)
     - [Jekyll をインストールする](/ja/docs/software/jekyll/)
@@ -89,6 +89,7 @@ lazyload: true
 - **object_location** 項目の詳しい説明については、オブジェクトの正しいファイルパスや URL の指定方法を解説している[オブジェクトの置き場所の項目に関するドキュメント](/ja/docs/metadata/csv_metadata/#object-location-fields)をご覧ください。
 
 ## 7. アップロード用のメタデータを準備する [(動画版)](https://www.youtube.com/watch?v=qG-7WtUtR4A&list=PLt9zT3xACQo6aLD8ayLFOGp5T_mEw3tMQ&index=6){:.text-small}
+{: id="7-prepare-your-metadata-for-upload" }
 
 - あらかじめ用意されたデモ用メタデータの Google Sheets をコピーします：[Psychiana Digital Collection メタデータ](https://docs.google.com/spreadsheets/d/1U_DAC_YW_ryoJ2Ub6gEqxMXh3Y6xrDUIUbKjFqhBTsM/copy)
 
@@ -118,6 +119,7 @@ lazyload: true
 - **注意：** VS Code の左側にあるフォルダやファイルは、パソコン上の通常のフォルダやファイルと同じように扱えるため、自由にファイルをドラッグして移動できます。
 
 ## 9. VS Code を使って変更をコミットする [(動画版)](https://www.youtube.com/watch?v=h8mt9i6JoEI&list=PLt9zT3xACQo6aLD8ayLFOGp5T_mEw3tMQ&index=8){:.text-small}
+{: id="9-commit-your-changes-using-visual-studio-code" }
 
 - VS Code の左側にある **Source Control**（ソース管理）アイコン（ネットワークのような形のアイコン）をクリックするか、Ctrl + Shift + G を押します。
 

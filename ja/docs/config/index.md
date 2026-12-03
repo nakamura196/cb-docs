@@ -9,7 +9,7 @@ nav_order: 6
 "_config.yml" ファイルは、CollectionBuilder サイトの基本的な機能を設定するために使います。
 このセクションでは、このファイルを編集して有効にできる設定オプションについて順番に説明します。
 
-CB の設定オプションは、[YAML]({{ '/ja/docs/glossary/#yaml' | relative_url }}) で書かれたキーと値のペアで構成されています。
+CB の設定オプションは、[YAML]({{ '/ja/docs/glossary/#yml' | relative_url }}) で書かれたキーと値のペアで構成されています。
 
 たとえば、以下は "title" オプションです。
 

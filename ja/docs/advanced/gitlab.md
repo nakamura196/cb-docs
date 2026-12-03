@@ -81,7 +81,7 @@ CollectionBuilder テンプレートをダウンロードします。
 
 テンプレートのコードを追加します。
 
-- GitLab のウェブ画面では、ファイルやフォルダをまとめてアップロードできません。そこでまず、[コマンドラインから Git を使ってプロジェクトのリポジトリを手元のパソコンにクローン]({{ '/cb-docs/docs/repository/clone/#clone-on-command-line' | relative_url }})します。
+- GitLab のウェブ画面では、ファイルやフォルダをまとめてアップロードできません。そこでまず、[コマンドラインから Git を使ってプロジェクトのリポジトリを手元のパソコンにクローン]({{ '/ja/docs/repository/clone/#clone-on-command-line' | relative_url }})します。
 - 手元のパソコンで、プロジェクトのフォルダを開きます。
 - ディレクトリ構造を保ったまま、CollectionBuilder テンプレートのファイルをすべてそのフォルダにコピーします。".gitignore" のような隠しファイルも忘れずに含めてください！
 - ファイルをコミットします。

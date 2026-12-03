@@ -66,7 +66,7 @@ Jekyll serve とビルドのどちらでも、プロジェクトのコードが�
 production 環境では、以下が追加されます。
 
 - **メタデータのマークアップ:** ["config-metadata.csv"]({{ '/ja/docs/customization/config-metadata/' | relative_url }}) の設定に従い、[Open Graph](https://opengraphprotocol.org/)、[Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/)、[Schema](https://schema.org/) といった機械可読なマークアップをすべてのページの `<head>` に追加します。
-- **アクセス解析:** すべてのページに include の "_includes/head/analytics.html" を追加します。これにより、[設定されている場合はアクセス解析のスニペット]({{ '/cb-docs/docs/add-more/analytics/' | relative_url }})が埋め込まれます。最終的な公開時までアクセス解析の追加を待つことで、テスト中のアクセスが誤って集計されるのを防ぎます。
+- **アクセス解析:** すべてのページに include の "_includes/head/analytics.html" を追加します。これにより、[設定されている場合はアクセス解析のスニペット]({{ '/ja/docs/add-more/analytics/' | relative_url }})が埋め込まれます。最終的な公開時までアクセス解析の追加を待つことで、テスト中のアクセスが誤って集計されるのを防ぎます。
 
 環境の指定は、`JEKYLL_ENV=production bundle exec jekyll build` のように Jekyll コマンドの前に付け加えます。
 これを簡単に行えるように、CollectionBuilder では代わりとなる `rake deploy` コマンドを用意しています。

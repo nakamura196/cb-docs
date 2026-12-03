@@ -17,7 +17,7 @@ locations-fields: location;stadium
 	- この項目を空欄のままにすると、場所の一覧は生成されず、場所ページのタグクラウドは空になります。
 
 {:.alert .alert-yellow}
-***重要:*** サイトから場所ページを完全に削除するには、[_data/config-nav.csv]({{ '/customization/config-nav/' | relative_url }}) から "Locations" の行も削除する必要があります。
+***重要:*** サイトから場所ページを完全に削除するには、[_data/config-nav.csv]({{ '/ja/docs/customization/config-nav/' | relative_url }}) から "Locations" の行も削除する必要があります。
 
 ### locations-min: 
 - タグクラウドに表示されるために、場所の語句が出現しなければならない最小回数です。

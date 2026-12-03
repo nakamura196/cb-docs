@@ -73,6 +73,7 @@ include の詳細や使い方については、[機能部品（feature includes�
 *CB-CSV では、上で説明した新しい標準の「このサイトについて」のページレイアウトが使われています。以下の情報は、現在 CB-GH と CB-Sheets で使われている旧形式の「このサイトについて」のレイアウト向けです。*
 
 ## CB-GH の「このサイトについて」のページ
+{: id="cb-gh-about-page" }
 
 「このサイトについて」のページを編集するには、"pages" ディレクトリに移動し、"about.md" ファイルを開きます。
 
@@ -92,7 +93,7 @@ include の詳細や使い方については、[機能部品（feature includes�
 include は、部品化された要素やコンテンツを 1 か所からサイトのページへ呼び出せる、Jekyll の強力な機能です。
 
 この例では、include が `feature/jumbotron.html` ファイルを呼び出し、`objectid` オプションに外部画像の URL を指定しています。
-`objectid` の値を更新し、この URL を自分のコレクションにある画像資料の objectid、または任意の外部画像の URL に置き換えてください（詳しくは機能部品ページの [Jumbotron]({{ '/ja/docs/pages/features/#jumbotron' | relative_url }}) を参照してください）。
+`objectid` の値を更新し、この URL を自分のコレクションにある画像資料の objectid、または任意の外部画像の URL に置き換えてください（詳しくは機能部品ページの [Jumbotron]({{ '/ja/docs/pages/features/' | relative_url }}) を参照してください）。
 "jumbotron" の機能が不要な場合は、この include の行を丸ごと削除してください。
 
 テンプレートのファイルには、CollectionBuilder に関する仮の情報やサンプル本文が含まれています。

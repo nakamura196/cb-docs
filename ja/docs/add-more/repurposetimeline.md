@@ -11,6 +11,7 @@ nav_order: 8
 年表に表示する情報の種類を変えるには、"_layouts" フォルダ内にある "timeline.html" ファイルの Liquid コード内の変数を変更する必要があります。
 
 ### 年表を生成する項目を変更する
+{: id="change-the-field-generating-the-timeline" }
 
 {:.alert .alert-yellow .mt-4}
 **注:** この可視化にはどの項目でも選んで追加できますが、項目のデータ型が数値（"integer"）ではなくテキスト（"text"）の場合は、まずこのセクションの手順を終えてから、[以下の手順](#change-timeline-visualization-to-include-text-values-rather-than-integers)に進んでテキスト項目を取り込む必要があります。
@@ -64,6 +65,7 @@ permalink: /depth.html
 ```
 
 ### 年表の可視化で数値ではなくテキストの値を扱うように変更する
+{: id="change-timeline-visualization-to-include-text-values-rather-than-integers" }
 
 データ型が数値（"integer"）ではなくテキスト（"text"）のメタデータの項目も可視化できます。
 まず[上記の手順](#change-the-field-generating-the-timeline)に従って `date` を選んだ項目に置き換えてから、以下の手順に進みます。

@@ -21,6 +21,7 @@ lazyload: true
 - あらかじめ用意されたデモのメタデータが入った Google Sheets のコピーを作成します: [Watkins Digital Collection Metadata](https://docs.google.com/spreadsheets/d/1uXM0_fV7fHm9UX2QAI4bP2VY7ThXdpC-UYqf_p9pNcY/copy)
 
 ## 2. Google Sheets をウェブに公開する
+{: id="2-publish-your-google-sheet-to-the-web" }
 
 - Google Sheets で、メタデータがスプレッドシート内の最初のシート（既定の名前は **Sheet1**）になっていることを確認します。デモのメタデータでは、シート名は **watkins_cbdemo** になっています。必要に応じてタブをドラッグして並べ替えることができます。
 
@@ -48,6 +49,7 @@ lazyload: true
 **Google Sheets の公開を停止する:** **Published content & settings**（公開コンテンツと設定）をクリックし、**Stop publishing**（公開を停止）ボタンを押すことで、いつでもシートのウェブ公開を停止できます。
 
 ## 3. 試作サイトを設定する
+{: id="3-set-up-your-prototype-site" }
 
 - [CollectionBuilder-Sheets の既定のテンプレートサイト](https://collectionbuilder.github.io/collectionbuilder-sheets/)を開きます。この設定用サイトは、メタデータがデジタルコレクションサイトとしてどのように表示されるかを試すのに便利なツールです。
 
@@ -65,6 +67,7 @@ lazyload: true
 **重要:** 試作サイトでオブジェクトを表示するには、ファイルがウェブ上の外部からアクセスできる場所にある必要があります（例: 所属機関のサーバ、または [Digital Ocean](https://www.digitalocean.com/products/spaces) や [Reclaim Hosting](https://reclaimhosting.com/) などのサービスで公開する）。[GitHub Pages を使って無料でファイルを公開する](https://medium.com/@jeftachibiya360/how-to-host-images-for-your-website-on-github-a98d917284c5)こともできます。<br><br>オブジェクトへの外部リンクは、メタデータのスプレッドシートの filename 列に記載します。外部の資料ファイルについて詳しくは、[メタデータのドキュメント](/ja/docs/metadata/gh_metadata/#filename)をご覧ください。
 
 ## 4. メタデータの変更をリアルタイムで確認する
+{: id="4-view-live-changes-to-your-metadata" }
 
 - [ステップ 2](#2-publish-your-google-sheet-to-the-web) でウェブに公開したメタデータのスプレッドシートで、`objectid` が "watkins0" の行の description セルに「This is a test change」と追記します。
 
@@ -109,6 +112,7 @@ https://collectionbuilder.github.io/collectionbuilder-sheets/?csv=**メタデー
 <hr>
 
 # SHEETS ウォークスルー: Part 2
+{: id="sheets-walkthrough-part-2" }
 
 このウォークスルーの後半では、継続的な共同作業用のサイトや恒久的なコレクションサイトを公開する手順を紹介します。コレクションの設定に公開済みの Google Sheets を連携させて変更をリアルタイムで確認する方法や、恒久的なコレクションサイトを公開するために CSV ファイルを assets フォルダに追加する方法を学びます。
 
@@ -191,6 +195,7 @@ title: Watkins Demo Collection
 **公開の準備ができたら:** 以下のステップは、共同でのメタデータ作業が完了し、より安全な方法でサイトを公開する準備ができたときの手順です。
 
 ## 11. メタデータの CSV ファイルを "assets" フォルダに追加する
+{: id="11-add-your-metadata-csv-file-to-the-assets-folder" }
 
 - **File** → **Download**（ダウンロード） → **Comma Separated Values (.csv)**（カンマ区切り値 (.csv)）をクリックして、Google Sheets を .csv ファイルとしてダウンロードします。
 

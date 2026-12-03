@@ -69,6 +69,7 @@ git config --global core.editor "nano -w"
 ```
 
 ## Git と GUI ツールの使い方
+{: id="using-git-and-guis" }
 
 Git 自体はコマンドラインで動かすアプリケーションです（上の設定手順でお気づきかもしれません）。
 ターミナルにコマンドを入力して操作できます。

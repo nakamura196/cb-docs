@@ -35,6 +35,7 @@ CollectionBuilder-CSV は、他の CollectionBuilder テンプレートと同じ
 -----
 
 ## 入力を強くおすすめする項目
+{: id="strongly-suggested-fields" }
 
 この節で説明する項目は*必須*ではありませんが、入力を強くおすすめします。
 
@@ -64,6 +65,7 @@ CollectionBuilder-CSV は、他の CollectionBuilder テンプレートと同じ
 <div class="alert alert-blue" markdown="1">
 
 #### 複合オブジェクトの表示テンプレート
+{: id="compound-object-display-templates" }
 
 CollectionBuilder-CSV は複合オブジェクトに対応しています。
 「複合オブジェクト」とは、コレクションサイト上で 1 つのまとまった資料として扱い、1 つの資料のページに表示するためのデジタルファイルの集まりで構成された資料のことです。
@@ -74,6 +76,7 @@ CollectionBuilder-CSV は複合オブジェクトに対応しています。
 </div>
 
 ### オブジェクトの置き場所の項目
+{: id="object-location-fields" }
 
 オブジェクトの置き場所の項目は、資料のページや他の可視化ページでファイルのダウンロードや画像表示を行うために使います。
 

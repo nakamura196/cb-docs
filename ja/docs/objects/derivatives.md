@@ -9,6 +9,7 @@ nav_order: 4
 このセクションでは、CollectionBuilder-CSV における派生画像の表示仕様を説明し、CollectionBuilder-CSV に組み込まれている Rake タスクを使ってサムネイルと小サイズの派生画像を生成する手順を紹介します。
 
 ## サムネイルと小サイズの派生画像の仕様
+{: id="thumb-and-small-derivative-specifications" }
 
 フルサイズのオブジェクト（資料のファイル）を整理できたら、表示用の派生画像を準備できます。
 この作業は、tif、jpg、png、pdf ファイルであれば [「派生画像を生成する」Rake タスク](#generate-derivatives-rake-task) を使って自動化できます。
@@ -45,6 +46,7 @@ Rake タスクが自動的に作成してくれます。
 ---
 
 ## 派生画像を生成する Rake タスク
+{: id="generate-derivatives-rake-task" }
 
 こうした細かい仕様は少し大変に思えるかもしれませんが、幸いこの準備作業は自動化できます。
 [Rake](https://github.com/ruby/rake) は、Ruby で書かれた自動化ツールです。
@@ -74,7 +76,7 @@ Mac および Linux では、画像ファイルの最適化もあわせて行い
 "generate_derivatives" コマンドは、必要に応じていくつかのオプションでさらにカスタマイズできます。詳しくは、CB-CSV リポジトリ内の "docs/rake-tasks.md" を確認してください。
 
 {:.alert .alert-blue}
-オブジェクトのホスティングについて疑問がありますか？ CollectionBuilder-CSV の [オブジェクトの公開]({{ '/ja/docs/objects/csv-objects/#object-deployment' | relative_url }}) を参照してください。
+オブジェクトのホスティングについて疑問がありますか？ CollectionBuilder-CSV の [オブジェクトの公開]({{ '/ja/docs/objects/csv-objects/#object-hosting' | relative_url }}) を参照してください。
 
 ---
 
@@ -82,4 +84,4 @@ Mac および Linux では、画像ファイルの最適化もあわせて行い
 
 [YouTube]({{ '/ja/docs/metadata/object-paths/#path-for-youtube-objects' | relative_url }}) の派生画像については、[オブジェクトのパス]({{ '/ja/docs/metadata/object-paths/' | relative_url }}) ページを参照してください。
 
-その他の種類の資料については、上記の [派生画像の作成](#create-small-and-thumb-derivatives) セクションで説明した規則に従って、"small" 画像と "thumbs" 画像を手動で作成するとよいでしょう。
+その他の種類の資料については、上記の [派生画像の作成](#thumb-and-small-derivative-specifications) セクションで説明した規則に従って、"small" 画像と "thumbs" 画像を手動で作成するとよいでしょう。

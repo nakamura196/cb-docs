@@ -22,6 +22,7 @@ CollectionBuilder は [DataTables](https://datatables.net/) を使って、検�
 ------
 
 ### 例
+{: id="example" }
 
 ```
 field,display_name

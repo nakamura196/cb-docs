@@ -45,6 +45,7 @@ Google Sheets からメタデータをダウンロードするには、次のよ
 3. CSV を追加すると、Git が変更を検知します。コマンドラインの Git、GitHub Desktop、またはエディタの Git 連携機能を使って、変更を add、コミット、プッシュし、リポジトリに反映します。
 
 ## メタデータを更新する
+{: id="update-metadata" }
 
 [リポジトリをパソコンにクローンしている]({{ '/ja/docs/repository/clone/' | relative_url }})場合は、Visual Studio Code で直接メタデータを少し編集することができます。
 

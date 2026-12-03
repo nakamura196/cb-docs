@@ -30,7 +30,7 @@ permalink: /browse.html
 ```
 
 フロントマターのブロックは `---` で始まり、`---` で終わります。
-その行と行の間の内容は、Jekyll によって [YAML]({{ '/ja/docs/glossary/#yaml' | relative_url }}) データとして読み込まれます（重要な点として、ここは Markdown ではありません）。
+その行と行の間の内容は、Jekyll によって [YAML]({{ '/ja/docs/glossary/#yml' | relative_url }}) データとして読み込まれます（重要な点として、ここは Markdown ではありません）。
 "_config.yml" や "theme.yml" を編集するときと同様に、この部分はキーと値のペアで記述し、Jekyll が参照する特別なキーがいくつか含まれます。
 
 - `title` はページのメタタグに使われます。

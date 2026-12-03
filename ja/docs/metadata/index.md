@@ -25,5 +25,5 @@ CollectionBuilder の形式に整えるためにデータを大きく加工す�
 
 ## データディクショナリ
 
-CollectionBuilder の各メタデータの項目がどのように定義されマッピングされているかの詳しい説明は、CollectionBuilder データディクショナリの [PDF](/cb-docs/images/collectionbuilder-data-dictionary.pdf) または[スプレッドシート](https://docs.google.com/spreadsheets/d/1X7s3UW9y-3d6B7VmVJ87JptXrWipZ0yjlchSu07G3hE/edit?usp=sharing)をご覧ください。
+CollectionBuilder の各メタデータの項目がどのように定義されマッピングされているかの詳しい説明は、CollectionBuilder データディクショナリの [PDF](/assets/images/collectionbuilder-data-dictionary.pdf) または[スプレッドシート](https://docs.google.com/spreadsheets/d/1X7s3UW9y-3d6B7VmVJ87JptXrWipZ0yjlchSu07G3hE/edit?usp=sharing)をご覧ください。
 基本テンプレートは、相互運用可能な Dublin Core メタデータのベストプラクティスに基づいています。

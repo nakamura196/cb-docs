@@ -37,6 +37,7 @@ lazyload: true
 **注意：** これで、**"objects"** フォルダに加えた変更が VS Code の Source Control（ソース管理）パネルに表示されるようになり、変更のコミットや同期ができるようになります。
 
 ## 3. VS Code を使って変更をコミットする
+{: id="3-commit-your-changes-using-vs-code" }
 
 - VS Code で、左側にある **Source Control** アイコン（ネットワークのアイコン）をクリックするか、Ctrl + Shift + G を押します。
 
@@ -68,7 +69,7 @@ lazyload: true
 - CB-CSV の **"generate_derivatives"** rake タスクは、プロジェクトのリポジトリ内にある **"objects/"** ディレクトリに含まれるすべての画像と PDF から、small 画像とサムネイル画像を自動で作成します。生成された派生画像は、**"objects/small/"** と **"objects/thumbs/"** フォルダに自動で出力されます。
 
 {:.alert .alert-blue}
-**generate derivatives rake タスクについてもっと詳しく知りたいですか？** [サムネイルと small の派生画像の生成](/ja/docs/objects/derivatives/#create-small-and-thumb-derivatives)に関するドキュメントをご覧ください。
+**generate derivatives rake タスクについてもっと詳しく知りたいですか？** [サムネイルと small の派生画像の生成](/ja/docs/objects/derivatives/#generate-derivatives-rake-task)に関するドキュメントをご覧ください。
 
 - generate derivatives rake タスクを実行するには、VS Code でプロジェクトのリポジトリを開き、上部メニューバーの **Terminal**（ターミナル）をクリックしてから **"New Terminal"**（新しいターミナル）をクリックしてターミナルを開きます。
 

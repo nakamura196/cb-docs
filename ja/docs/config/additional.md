@@ -25,6 +25,7 @@ nav_order: 4
 ------
 
 ## 開発モード（Sheets のみ！）
+{: id="development-mode-sheets-only" }
 
 開発モードは、CB-Sheets でのみ使えるオプションです。
 `development-mode:` を `true` に設定すると、公開中のコレクションで、閲覧者がフォームや URL パラメータを使ってサイトのメタデータを一時的に再設定できる機能が有効になります。

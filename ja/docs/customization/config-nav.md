@@ -46,6 +46,7 @@ CSV の各行は、次の規則に従ってナビゲーションバーの 1 つ�
 ------
 
 ## 例
+{: id="example" }
 
 ```
 display_name,stub,dropdown_parent

@@ -12,7 +12,7 @@ CollectionBuilder-CSV プロジェクトのメタデータ CSV には、資料�
 
 このセクションでは、よくある資料の種類や置き場所について、各項目の値を求めるレシピの例を紹介します。
 
-- [自分でホストするオブジェクト（資料のファイル）](#example-paths-for-external-or-self-hosted-objects)
+- [自分でホストするオブジェクト（資料のファイル）](#example-paths-for-self-hosted-objects)
 - [YouTube オブジェクト](#path-for-youtube-objects)
 - [Vimeo オブジェクト](#path-for-vimeo-objects)
 - [IIIF 画像](#path-for-iiif-images)
@@ -22,6 +22,7 @@ CollectionBuilder-CSV プロジェクトのメタデータ CSV には、資料�
 ------
 
 ## 自分でホストするオブジェクトのパス例
+{: id="example-paths-for-self-hosted-objects" }
 
 画像や PDF のオブジェクトを入れたフォルダを準備し、Rake タスクを使って派生画像を生成する詳しい手順については、[オブジェクトの派生画像]({{ '/ja/docs/objects/derivatives/' | relative_url }})のセクションをご覧ください。
 そこで説明されている決まりに従えば、オブジェクトと派生画像をどこに置くべきか把握できます。
@@ -46,6 +47,7 @@ CollectionBuilder-CSV プロジェクトのメタデータ CSV には、資料�
 ------
 
 ## YouTube オブジェクトのパス
+{: id="path-for-youtube-objects" }
 
 YouTube の動画資料は、メタデータの項目 [display_template]({{ '/ja/docs/metadata/csv_metadata/#display_template' | relative_url }}) に `video` を指定することで、資料のページで表示できます。
 メタデータの項目 "object_location" には、YouTube 動画の完全なリンクを入力してください。
@@ -97,6 +99,7 @@ YouTube で自動生成される画像がニーズに合わない場合は、動
 ------
 
 ## Vimeo オブジェクトのパス
+{: id="path-for-vimeo-objects" }
 
 Vimeo の動画資料は、メタデータの項目 [display_template]({{ '/ja/docs/metadata/csv_metadata/#display_template' | relative_url }}) に `video` を指定することで、資料のページで表示できます。
 メタデータの項目 "object_location" には、Vimeo 動画の完全なリンクを入力してください。
@@ -107,6 +110,7 @@ Vimeo には公式ドキュメント化されたサムネイル API がありま
 ------
 
 ## IIIF 画像のパス
+{: id="path-for-iiif-images" }
 
 多くのリポジトリや画像サーバは [IIIF Image API](https://iiif.io/api/image/3.0/) に対応しており、URL を使ってさまざまなサイズの画像を取得するための標準化された方法を提供しています。
 IIIF のレシピを使えば、コレクションの資料の "object_location"、"image_small"、"image_thumb" を入力できます。
@@ -176,6 +180,7 @@ CB には、このような用途に使える [Universal Viewer](https://github.
 ------
 
 ## Internet Archive オブジェクトのパス
+{: id="path-for-internet-archive-objects" }
 
 [Internet Archive](https://archive.org/) の画像資料には、標準の IIIF API 経由でアクセスできます。
 詳しくは [IA IIIF ドキュメント](https://iiif.archive.org/iiif/documentation)をご確認ください。
@@ -239,6 +244,7 @@ Internet Archive の書籍、PDF、動画、音声の資料では、埋め込み
 ------
 
 ## CONTENTdm オブジェクトのパス
+{: id="path-for-contentdm-objects" }
 
 CONTENTdm API を使えば、任意の CONTENTdm リポジトリから表示用画像やダウンロード用ファイルを取得できます。
 API を使うには、各オブジェクトの "Collection Alias" と "CONTENTdm number" を知る必要があります。

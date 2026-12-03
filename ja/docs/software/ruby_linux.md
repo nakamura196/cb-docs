@@ -54,6 +54,7 @@ git clone https://github.com/rbenv/ruby-build.git "$(rbenv root)"/plugins/ruby-b
 ```
 
 ### 4. Ruby をインストールする
+{: id="4-install-ruby" }
 
 [Ruby のダウンロードページ](https://www.ruby-lang.org/en/downloads/) で最新の安定版を確認するか、プロジェクトの要件を確認して、使いたい Ruby のバージョン番号を調べてください。
 

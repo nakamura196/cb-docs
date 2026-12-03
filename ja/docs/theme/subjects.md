@@ -17,7 +17,7 @@ subjects-fields: subject;creator
 	- この項目を空欄にすると、主題は生成されず、主題ページのワードクラウドは空になります。
 
 {:.alert .alert-yellow}
-**重要:** 主題ページをサイトから完全に取り除くには、[_data/config-nav.csv]({{ '/customization/config-nav/' | relative_url }}) からも "Subjects" の行を削除する必要があります。
+**重要:** 主題ページをサイトから完全に取り除くには、[_data/config-nav.csv]({{ '/ja/docs/customization/config-nav/' | relative_url }}) からも "Subjects" の行を削除する必要があります。
 
 ### subjects-min: 
 - 主題語がワードクラウドに表示されるために必要な最小の出現回数です。

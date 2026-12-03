@@ -42,7 +42,7 @@ Programmable Search は、コレクションサイトのページに直接埋め
 
 ### 新しい検索ページを作成する
 
-通常どおり、サイトに[新しいページを追加]({{ '/cb-docs/docs/pages/add_page/' | relative_url }})します。
+通常どおり、サイトに[新しいページを追加]({{ '/ja/docs/pages/add_page/' | relative_url }})します。
 一般的には、"google.md" というファイル名にして、次のような内容にします。
 
 ```

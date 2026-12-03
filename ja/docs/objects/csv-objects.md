@@ -21,6 +21,7 @@ CB-CSV コレクションのオブジェクトファイルは、Git でバイナ
 - 一連のオブジェクトを GitHub プロジェクトへ直接コミットし、GitHub Actions を使って処理とコレクションサイトのビルドを行う（つまり、CB-GH のように GitHub の手軽さを活かすこともできますが、容量制限があります）。
 
 ## CollectionBuilder-CSV のオブジェクトに関するガイドライン
+{: id="object-guidelines-for-collectionbuilder-csv" }
 
 - **対応フォーマット:** 一般的に jpg、png、pdf、mp3 に加え、YouTube、Vimeo、外部リンク向けの組み込み [display_template]({{ '/ja/docs/metadata/csv_metadata/#display_template' | relative_url }}) オプションが用意されています。その他の多くのファイル形式も、基本的なカスタマイズで対応できます。画像の派生画像は、幅広いブラウザで表示できるよう、通常はウェブ品質の jpg または png にしてください。
 - **ファイルサイズ:** フルサイズのオブジェクトは、利用者がダウンロードしたいと考える任意のサイズにできます。必ずしも保存用のフルサイズファイルである必要はありません。一般的には、非常に高品質なオブジェクトを利用者に提供しつつも、巨大なファイルサイズの実用性とのバランスを取ることを心がけます。1GB の tif や pdf を望む利用者はほとんどいません。また、ファイルサイズはホスティング先によっても左右されます。たとえば、オブジェクトを GitHub Pages に直接ホスティングする場合は、"objects" フォルダ全体を約 500MB 未満に収める必要があります。
@@ -33,6 +34,7 @@ CB-CSV コレクションのオブジェクトファイルは、Git でバイナ
 "View"（表示）設定を確認し、拡張子が表示されるようにしておきましょう。
 
 ## オブジェクトの置き場所に関するメタデータの項目
+{: id="object-location-metadata-fields" }
 
 オブジェクトを集めて派生画像を作成する手順に入る前に、CB-CSV のメタデータテンプレートの仕組みと、ファイルがコレクションサイト上でどのように使われるかを理解しておくことが重要です。
 
@@ -82,6 +84,7 @@ Rake タスクを使わずに、お好みの画像編集ソフトを使って別
 オブジェクトが別のプラットフォームでホスティングされている場合は、ファイルを加工する代わりに、置き場所の項目に追加する正しい API や URL を調べるメタデータ作業を行うことになります。
 
 ## オブジェクトのホスティング
+{: id="object-hosting" }
 
 コレクション用に準備したオブジェクトや派生画像が外部でホスティングされていない場合は、それらを置く場所を決める必要があります。
 
@@ -103,6 +106,7 @@ HTTP のリンクにあるメディアは、ブラウザの既定のセキュリ
 
 <div class="alert alert-purple" markdown="1">
 ### "objects" フォルダの gitignore 設定を解除する
+{: id="un-ignoring-the-objects-folder" }
 
 初期設定では、CB-CSV テンプレートの "objects" フォルダは [gitignore]({{ '/ja/docs/repository/gitworkflow/#gitignore' | relative_url }}) の対象になっています（Git でバイナリファイルを追跡する際の欠点や GitHub の容量制限を避けるため、通常はオブジェクトを別に管理するためです）。
 オブジェクトファイルを GitHub リポジトリへ直接コミットするには、プロジェクトの ".gitignore" ファイルを編集する必要があります。
@@ -118,7 +122,7 @@ HTTP のリンクにあるメディアは、ブラウザの既定のセキュリ
 ## メタデータにオブジェクトのパスを追加する
 
 オブジェクトとその派生画像の配置または作成が終わったら、それらの置き場所（または「パス」）を [object_location]({{ '/ja/docs/metadata/csv_metadata/#object_location' | relative_url }})、[image_small]({{ '/ja/docs/metadata/csv_metadata/#image_small' | relative_url }})、[image_thumb]({{ '/ja/docs/metadata/csv_metadata/#image_thumb' | relative_url }}) のメタデータの項目に追加する必要があります。
-各項目の詳細については [CollectionBuilder-CSV メタデータ]({{ '/ja/docs/metadata/csv_metadata/#object-detail-fields-strongly-suggested' | relative_url }}) のページを参照し、さまざまな種類のオブジェクトのパス例については [demo-metadata.csv](https://github.com/CollectionBuilder/collectionbuilder-csv/blob/main/_data/demo-metadata.csv)（CB-CSV プロジェクトリポジトリの "_data" フォルダ内にあります）を確認してください。
+各項目の詳細については [CollectionBuilder-CSV メタデータ]({{ '/ja/docs/metadata/csv_metadata/#object-location-fields' | relative_url }}) のページを参照し、さまざまな種類のオブジェクトのパス例については [demo-metadata.csv](https://github.com/CollectionBuilder/collectionbuilder-csv/blob/main/_data/demo-metadata.csv)（CB-CSV プロジェクトリポジトリの "_data" フォルダ内にあります）を確認してください。
 
 同じ場所にホスティングされている同じ種類のオブジェクトがコレクション内に複数ある場合（たとえば、Digital Ocean にホスティングされた 5 件の pdf や、CONTENTdm コレクションの 20 件の jpeg など）は、「レシピ」を使って、各オブジェクトとその派生画像について "object_location"、"image_small"、"image_thumb" の各メタデータの項目に設定する URL の値を組み立てることができます。
 

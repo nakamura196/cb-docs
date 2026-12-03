@@ -50,6 +50,7 @@ CollectionBuilder はページのレイアウトで `btn-primary`、`btn-outline
 ---------
 
 ## 例
+{: id="example" }
 
 ```
 color_class,color

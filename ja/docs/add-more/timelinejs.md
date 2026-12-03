@@ -11,9 +11,10 @@ CollectionBuilder は、コレクションのメタデータを使って Timelin
 
 {:.alert .alert-yellow}
 初期設定の CollectionBuilder の TimelineJS 機能では、コレクション全体のメタデータをもとに年表が作成されますが、厳選した資料だけを表示するように編集することもできます。
-以下では手順を 2 つのステップに分けて説明します。[ステップ 1](#step-1-including-timelinejs-on-a-page) ではサイトに TimelineJS を追加する方法を、[ステップ 2](#step-2-curating-your-timeline) では追加後に TimelineJS の内容を編集する方法を紹介します。
+以下では手順を 2 つのステップに分けて説明します。[ステップ 1](#step-1-including-timelinejs-on-a-page) ではサイトに TimelineJS を追加する方法を、[ステップ 2](#step-2-curating-your-timelinejs-feature) では追加後に TimelineJS の内容を編集する方法を紹介します。
 
 ## ステップ 1: ページに TimelineJS を組み込む
+{: id="step-1-including-timelinejs-on-a-page" }
 
 CollectionBuilder のサイトに TimelineJS 機能を組み込むには、基本的な方法が 3 つあります。以下のとおりです。
 
@@ -24,6 +25,7 @@ CollectionBuilder のサイトに TimelineJS 機能を組み込むには、基�
 以下では、それぞれの方法について詳しく説明します。
 
 ### トップページに TimelineJS を挿入する
+{: id="inserting-timelinejs-into-the-home-page" }
 
 1. "_layouts" ディレクトリにある "home-infographic.html" ファイルを開きます。
 2. "home-infographic.html" ファイルの列幅や配置を編集するとよいでしょう（トップページのレイアウトを変更するには、[トップページ]({{ '/ja/docs/pages/home/' | relative_url }}) のドキュメントの手順を参照してください）。TimelineJS 機能は狭いセクションでもそれなりに動作しますが、幅の広い形式の方が最も見やすく表示されます（たとえば、カルーセルを TimelineJS に置き換えることを検討してみてください）。
@@ -34,6 +36,7 @@ CollectionBuilder のサイトに TimelineJS 機能を組み込むには、基�
 4. ファイルを保存します。
 
 ### 現在の年表ページを置き換える
+{: id="replacing-the-current-timeline-page" }
 
 1. "pages" ディレクトリに移動し、"timeline.md" ファイルを開きます。
 2. ファイル先頭にある YAML フロントマター（2 本のハイフン行（`---`）に挟まれた `key: value` の組）を探します。
@@ -49,6 +52,7 @@ layout: page-full-width
 6. ファイルを保存します。
 
 ### 新しい年表ページとナビゲーションのドロップダウンを作成する
+{: id="creating-a-new-timeline-page--nav-dropdown" }
 
 1. "pages" ディレクトリに移動し、"timeline.md" ファイルを開きます。
 2. "timeline.md" の内容をコピーします。
@@ -81,6 +85,7 @@ TimelineJS,/timelinejs.html,Timelines
 これにより、両方の年表ページ（CollectionBuilder の年表と TimelineJS）へリンクするドロップダウンメニューが作成されます。
 
 ## ステップ 2: TimelineJS 機能の内容を絞り込む
+{: id="step-2-curating-your-timelinejs-feature" }
 
 上記の方法により、初期設定ではコレクションのメタデータファイル全体を使う TimelineJS 機能がサイトに組み込まれました。
 **しかし、そのままでは件数が多すぎて年表がうまく動作しない可能性が高いです。**

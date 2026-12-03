@@ -55,6 +55,7 @@ lazyload: true
 {% include feature/image.html img="open-sheets.gif" alt="Google Drive でファイルを右クリックし、Open with から Google Sheets をクリックする操作" border=true width="80%" %}
 
 ### 3. メタデータのスプレッドシートを更新する
+{: id="3-update-your-metadata-spreadsheet" }
 
 - **Google Sheets** でメタデータファイルを編集します（新しい資料の追加、資料の削除、メタデータの項目の更新など）。
 
@@ -115,6 +116,7 @@ metadata: psychiana-demo
 <hr>
 
 ## パート 2：Visual Studio Code を使ってメタデータを更新する
+{: id="part-2-updating-metadata-using-visual-studio-code" }
 
 このパートは、サイトの編集に VS Code を使っている場合におすすめです。**CollectionBuilder-CSV** のテンプレートで特によく使われます。
 
@@ -152,6 +154,7 @@ metadata: psychiana-demo
 {% include feature/image.html img="open-csv-sheets.gif" alt="Google Drive でファイルを右クリックし、Open with から Google Sheets をクリックする操作" border=true width="80%" %}
 
 ### 4. メタデータのスプレッドシートを更新する
+{: id="4-update-your-metadata-spreadsheet" }
 
 - Google Sheets でメタデータファイルを編集します（新しい資料の追加、資料の削除、メタデータの項目の編集など）。
 

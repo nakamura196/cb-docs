@@ -28,7 +28,7 @@ CollectionBuilder プロジェクトの通常の利用は「無料」プラン�
 入門向けの参考資料については、[用語集の GitHub の項目]({{ '/ja/docs/glossary/#github' | relative_url }}) を確認してください。
 
 他の人と共同で作業する場合は、プロジェクトを管理するための GitHub Organization を作成するのもよいでしょう。
-詳しくは [GitHub Orgs の項目]({{ '/ja/docs/glossary/#github-organizations' | relative_url }}) をご覧ください。
+詳しくは [GitHub Orgs の項目]({{ '/ja/docs/glossary/#github-orgs' | relative_url }}) をご覧ください。
 
 {:.alert .alert-blue}
 メールアドレスとユーザー名は、すべてのコミットに記録されます。

@@ -5,6 +5,7 @@ nav_order: 8
 ---
 
 # ImageMagick と Ghostscript
+{: id="imagemagick-and-ghostscript" }
 
 ほとんど（*すべてではありません！*）の CollectionBuilder プロジェクトでは、デジタルオブジェクト（資料のファイル）のコレクション、つまり JPEG、PDF、MP3 などを扱います。
 CollectionBuilder-CSV プロジェクトで使うデジタルファイルを一括処理するために、以下に示すソフトウェアを使用します。
