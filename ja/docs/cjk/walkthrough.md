@@ -10,25 +10,21 @@ nav_order: 1
 {:.alert .alert-yellow}
 この節は日本語版で足したものです（英語の原文はありません）。英語版は準備中です。
 
-<div class="video-wrap">
-<p><strong>動画で見る</strong>（14 分 16 秒、日本語のナレーションと字幕）: <em>YouTube に上げたあと、ここに埋め込みます。</em></p>
-</div>
-
-この文書では、新しい CollectionBuilder-CSV（以下 CB-CSV）のプロジェクトに、日本語・中国語の小さなコレクションを入れ、次の 3 つの cb-add-on を 1 つずつ足します。
+この文書では、新しい CollectionBuilder-CSV（以下 CB-CSV）のプロジェクトに、中国語・日本語・韓国語の資料の小さなコレクションを入れ、次の 3 つの cb-add-on を 1 つずつ足します。
 
 1. **CJK Search**: 中国語・日本語・韓国語の文字で引ける検索
 2. **Static IIIF**: ビルドのときに、メタデータの CSV から IIIF マニフェストを作り、Universal Viewer で見せる
 3. **Museum Theme**: サイト全体の新しい見た目と、明暗（ダークモード）の切り替え
 
-どの add-on も、新しいファイルを足すだけです。
+どの add-on も、新しいファイルを足すだけです。gem も要りません。
+ビルドのときに動くコードは、add-on と一緒に `_plugins/` に入ります。
 CB-CSV のもとのファイルに書き足す数行は、各手順の中に書いてあります。
 所要時間は 1 時間ほどです。
 CB-CSV の基本（メタデータの CSV、`_config.yml`、Jekyll でのビルド）を知っている人を想定しています。
 
-題材は、デモサイト [cb-ja-demo](https://nakamura196.github.io/cb-ja-demo/) のデータです。
-東京大学の資料 69 行（60 件）で、日本語・中国語・韓国語を含みます。
+題材は、[CB-multilingual](https://github.com/nakamura196/cb-multilingual) のテンプレートに入っている CJK の試験用の資料です。
+東京大学デジタルアーカイブズの 30 件で、英語の題名・説明に加えて、中国語・日本語・韓国語の原文が別の列に入っています。
 画像の多くは大学の IIIF サーバにあり、2 件だけはリポジトリの中に画像があります。
-
 
 ## 0. 準備
 
@@ -43,47 +39,45 @@ GitHub で [CB-CSV のテンプレート](https://github.com/CollectionBuilder/c
 ここでは名前を `my-collection` とします。
 これが、これから作るサイトの本体です。
 
-その隣に、材料を 4 つ置きます。
+その隣に、材料のリポジトリを 4 つ置きます。
 どれも、中のファイルをコピーするためだけに使います。中で作業はしません。
 
-- `cb-ja-demo`: サンプルデータを取るためです。CB-CSV のデモデータは英語なので、CJK 検索を試すには日本語・中国語の資料が要ります。0-2 節で、CSV と画像 2 件だけをコピーします。
+- `cb-multilingual`: サンプルデータを取るためです。CB-CSV のデモデータは英語だけなので、CJK 検索を試すには中国語・日本語・韓国語の資料が要ります。0-2 節で、メタデータの CSV、設定の CSV 2 つ、2 件の画像をコピーします。
 - 3 つの add-on: 手順 1〜3 で、それぞれのファイルをコピーします。
 
 ```
 git clone https://github.com/<あなたのアカウント>/my-collection.git
-git clone https://github.com/nakamura196/cb-ja-demo.git
+git clone https://github.com/nakamura196/cb-multilingual.git
 git clone https://github.com/nakamura196/cjk-search_cb-add-on.git
 git clone https://github.com/nakamura196/static-iiif_cb-add-on.git
 git clone https://github.com/nakamura196/museum-theme_cb-add-on.git
 cd my-collection
 ```
 
-（`git clone` の代わりに、各 add-on のページの「Code」→「Download ZIP」でも構いません。また、手順 1〜3 のファイルのコピーと書き足しをまとめて行う `zsh ../cb-ja-demo/scripts/install-addons.zsh --variants=ja,zh-safe` や、0-2 節・5 節の設定も含めた導入済みテンプレートを作る `zsh ../cb-ja-demo/scripts/build-template.zsh --variants=ja,zh-safe` も `cb-ja-demo` に入っています。）
+（`git clone` の代わりに、各リポジトリのページの「Code」→「Download ZIP」でも構いません。）
 
 ### 0-2. サンプルデータを入れる
 
-メタデータ、設定の CSV、手元に画像がある 2 件の画像をコピーします。
+メタデータ、設定の CSV 2 つ、手元に画像がある 2 件の画像をコピーします。
 
 ```
-cp ../cb-ja-demo/_data/utokyo-agri.csv _data/
-cp ../cb-ja-demo/_data/config-*.csv _data/
-cp ../cb-ja-demo/objects/local_*.jpg objects/
-cp ../cb-ja-demo/objects/small/local_* objects/small/
-cp ../cb-ja-demo/objects/thumbs/local_* objects/thumbs/
+cp ../cb-multilingual/_data/cjk-test-metadata.csv _data/
+cp ../cb-multilingual/_data/config-search.csv ../cb-multilingual/_data/config-metadata.csv _data/
+cp ../cb-multilingual/objects/local_*.jpg objects/
+cp ../cb-multilingual/objects/small/local_* objects/small/
+cp ../cb-multilingual/objects/thumbs/local_* objects/thumbs/
 ```
+
+設定の CSV 2 つは、CB-CSV のものを置き換えます。
+CB-CSV のものとの違いは、サンプルデータにある追加の列の行だけです。
+
+- `config-search.csv`: `title_original`（索引に入れ、結果に表示する）、`alternative` と `description_original`（索引に入れ、表示しない）
+- `config-metadata.csv`: 同じ 3 つと `holding`（所蔵機関）。資料ページに表示します
 
 `_config.yml` で、メタデータのファイルを替えます（`title` と `tagline` も、好みで替えてください）。
 
 ```yaml
-metadata: utokyo-agri
-```
-
-同じ `_config.yml` の `sass:` の下に、1 行足します。起動の記録に Sass（CSS を作る道具）の古い書き方の警告がたくさん出て、大事な行が読みにくくなるのを防ぎます。ページの見た目は変わりません。
-
-```yaml
-sass:
-  style: compressed
-  silence_deprecations: [if-function]
+metadata: cjk-test-metadata
 ```
 
 `_data/theme.yml` で、トップの画像を新しいデータの資料に替えます。
@@ -92,12 +86,18 @@ sass:
 featured-image: local_chokanzu
 ```
 
-サンプルデータについて:
+サンプルデータについて（詳しくは cb-multilingual の `docs/cjk_test_collection.md` にあります）:
 
-- 大半の資料は、`manifest` の列に、東京大学の IIIF サーバにあるマニフェストの URL が入っています。
+| まとまり | 件数 | 言語 | 原文 |
+|---|---|---|---|
+| 朝鮮王朝実録 | 6 | 漢文 | 題名は日本の新字（実録） |
+| 小倉文庫 | 12 | 韓国語 | ハングルと漢字。ハングルの読みは `alternative` の列 |
+| 農学生命科学図書館 | 12 | 日本語 | 旧字と新字が混在（圖 / 図） |
+
+- 28 件は、`manifest` の列に、東京大学のサーバにあるマニフェストの URL が入っています。
 - 2 件にはマニフェストがありません。画像は `objects/` にあります。1 枚ものの地図（`local_chokanzu`）と、9 枚の本（`local_gunpo09`、子の行が 9 行）です。手順 2 で、この 2 件のマニフェストを作ります。
-- 60 件の `display_template` は、すでに `iiif` になっています。手順 2 までは、CB-CSV にこのレイアウトがありません。ビルドのときに知らせが出て、ふつうの資料ページで表示されます。
-- 設定の CSV の表示名は日本語です（一覧、検索など）。
+- 30 件の `display_template` は、すでに `iiif` になっています。手順 2 までは、CB-CSV にこのレイアウトがありません。ビルドのときに知らせが出て、ふつうの資料ページで表示されます。
+- 権利: 朝鮮王朝実録は自由に利用できます（東京大学総合図書館）。ほかの資料は CC BY 4.0 です。どちらかは `rights` と `rightsstatement` の列に書いてあります。
 
 ### 0-3. 動くことを確かめる
 
@@ -106,99 +106,98 @@ bundle install
 bundle exec jekyll s
 ```
 
-http://localhost:4000/ を開き、一覧のページに資料が並べば準備はできています。
+http://localhost:4000/ を開き、一覧のページに 30 件が並べば準備はできています。
 （起動の記録には `http://127.0.0.1:4000` と出ますが、同じ場所です。手順 2 のために、`localhost` の方で開いてください。）
 
-起動の記録には、ほかに次の 2 つが出ますが、どちらも気にしなくて構いません。
+起動の記録に知らせが 1 つ出ますが、気にしなくて構いません。
+`Notice cb_page_gen: could not find layout(s) item/iiif`: サンプルデータが、手順 2 で足すレイアウトを指定しているためです。それまでは、ふつうの資料ページで表示されます。
 
-- `Notice cb_page_gen: could not find layout(s) item/iiif`: サンプルデータが、手順 2 で足すレイアウトを指定しているためです。それまでは、ふつうの資料ページで表示されます。
-- `Deprecation Warning [if-function]`: 0-2 の `silence_deprecations` の行を足し忘れると出ます。CB-CSV のスタイルの書き方が、新しい Sass では古いと知らせるもので、ページの見た目は変わりません。
+画像は大学の IIIF サーバから読み込みます。サーバが遅いことがあり、縮小画像が出るまで数秒かかる場合があります。
 
-トップページは次のようになります。CB-CSV のもとの見た目のまま、メニューが日本語になり、トップの画像が地図に替わっています。
+トップページは次のようになります。CB-CSV のもとの見た目のまま、トップの画像が地図になっています。
 
 ![サンプルデータを入れた CB-CSV のトップページ](/assets/images/ja/walkthrough/00-start-home.png)
 
-ここで、検索欄に「鳥瞰図」と入れてみてください。
-題名にこの語を含む資料が 2 件あるのに、**0 件になります**。
+ここで、検索欄に「実録」と入れてみてください。
+題名にちょうどこの 2 字を含む資料が 6 件あるのに、**0 件になります**。
+（英語の `Veritable` なら、同じ 6 件が出ます。）
 まず、これを直します。
 
-![CB-CSV のもとの検索で「鳥瞰図」が 0 件になる](/assets/images/ja/walkthrough/01-start-search.png)
+![CB-CSV のもとの検索で「実録」が 0 件になる](/assets/images/ja/walkthrough/01-start-search.png)
 
 ## 1. CJK Search
 
 CB-CSV の検索ページは、lunr.js という部品を英語向けの設定で使っています。
 lunr は、単語の前後からラテン文字と数字以外の文字を削ります。
-そのため、漢字やかなの語は空になってしまいます。
+そのため、漢字・かな・ハングルの検索語は空になってしまいます。
 
-この add-on は、[cjk_index](https://rubygems.org/gems/cjk_index) という gem で、ビルドのときに独自の検索索引を作ります。
+この add-on は、ビルドのときに独自の検索索引を作ります。
 CJK の文字は、項目の中のどこにあっても当たります。
-旧字と新字（圖と図）、ひらがなとカタカナ、それに設定しだいで繁体字と簡体字を、同じ字として扱います。
+旧字と新字（圖と図）、ひらがなとカタカナ、それに設定しだいで簡体字の検索語を、同じ字として扱います。
+実際の処理は、[cjk_index](https://github.com/nakamura196/cjk_index) という gem の Jekyll プラグインの写しが行います。
+写しは add-on と一緒に `_plugins/cjk_index/` に入ります。`Gemfile` は変えません。
 
 ### 手順
 
 1. add-on をプロジェクトにコピーします。ファイルはすべて新しい名前です。`--ignore-existing` を付けているので、プロジェクトのファイルが上書きされることはありません。
 
    ```
-   rsync -a --ignore-existing --exclude .git --exclude 'README*' --exclude LICENSE ../cjk-search_cb-add-on/ ./
+   rsync -a --ignore-existing --exclude .git --exclude '/README*' --exclude /CLAUDE.md --exclude /LICENSE ../cjk-search_cb-add-on/ ./
    ```
 
-   レイアウト 2 つ（`search-cjk`・`browse-cjk`）と、それぞれのスクリプトが入ります。
+   レイアウト 2 つ（`search-cjk`・`browse-cjk`）、それぞれのスクリプト、`_plugins/cjk_index/` のプラグインが入ります。
+   （`'/README*'` の `/` は、プラグインの中の `_plugins/cjk_index/README.md` を除外しないためです。このファイルには、どの版から写したかが書いてあります。）
 
-2. `Gemfile` の最後に足します。
-
-   ```ruby
-   # CJK search: search index at build time (cjk-search_cb-add-on)
-   group :jekyll_plugins do
-     gem 'cjk_index', '~> 1.1', require: 'cjk_index/jekyll'
-   end
-   ```
-
-3. `_config.yml` の最後に足します。
+2. `_config.yml` の最後に足します。
 
    ```yaml
-   # CJK search: also accept Simplified Chinese, without joining pairs that are different characters in Japanese (cjk-search_cb-add-on)
+   # CJK search: also match Simplified Chinese queries (cjk-search_cb-add-on)
    cjk_index:
      variants: [ja, zh-safe]
    ```
 
-   CB-CSV のサイト（`_data/config-search.csv` があるサイト）では、CB のもとの検索と同じく `_data/config-search.csv` で `index` が `true` の項目を自動で索引に入れ、日本語の旧字・新字（`variants: [ja]`）を同じ字として扱います。
-   日本語だけのコレクションなら、`_config.yml` の変更は要りません。ここではサンプルデータに中国語の題名があるので、簡体字でも引けるよう `zh-safe` を足しています。
-`zh-safe` は、繁体字と簡体字が 1 対 1 に対応する組だけを同じ字にします。
+   この設定が無いと、プラグインは `variants: [ja]`（日本語の旧字と新字を同じ字として扱う）で動きます。日本語のコレクションなら、それで足ります。
+   `zh-safe` を足すと、簡体字でも引けます。「图谱」で「圖譜」と「図譜」に当たります。
+   日本語では別の字である組（後と后など）は同じ字にしないので、日本語の題名に誤って当たることはありません。
+   CB-multilingual のテンプレートも、この設定です。
 
-4. 2 つのページを、新しいレイアウトに切り替えます。
+3. 2 つのページを、新しいレイアウトに切り替えます。
    - `pages/search.md`: `layout: search` → `layout: search-cjk`
    - `pages/browse.md`: `layout: browse` → `layout: browse-cjk`
 
-5. サーバを止め（Ctrl-C）、`bundle install` のあと、もう一度 `bundle exec jekyll s` を実行します。`Gemfile` と `_config.yml` の変更は、起動のときにしか読まれません。
+4. サーバを止め（Ctrl-C）、もう一度 `bundle exec jekyll s` を実行します。新しいプラグインと `_config.yml` の変更は、起動のときにしか読まれません。
    起動し直す前に検索ページを開くと、記録に `ERROR '/assets/cjk-index/cjk-index.js' not found.` と出ます。索引がまだ作られていないためで、起動し直せば消えます。
 
 ### 確かめる
 
-ビルドの記録に `cjk_index: assets/cjk-index/search.json (… documents)` の行が出ます。
+ビルドの記録に `cjk_index: assets/cjk-index/search.json (39 documents)` と出ます（30 件と子の行 9 行）。
 検索ページで、次のように引けます。
 
 | 検索語 | 件数 | 理由 |
 |---|---|---|
-| 鳥瞰図 | 2 | 題名は旧字の「鳥瞰圖」 |
-| 帝国大学 | 8 | 「帝國大學」に当たる |
-| 图说 | 8 | 簡体字。「圖說」「図説」に当たる |
-| ずせつ | 7 | ひらがな。`title_kana` の列の読み「ズセツ」に当たる |
+| 実録 | 6 | `title_original` の列の書き方のまま |
+| 實錄 | 6 | 旧字で、日本の新字の「実録」に当たる |
+| 図譜 | 8 | 題名（4 件）と日本語の説明（`description_original`）の「圖譜」「図譜」に当たる |
+| 图谱 | 8 | 簡体字（`zh-safe`）。同じ 8 件 |
+| 鳥瞰図 | 1 | 「鳥瞰圖」に当たる |
+| 帝国大学 | 3 | 題名 2 件の「帝國大學」と、説明 1 件の「帝国大学」に当たる |
+| 중용 | 2 | ハングル。「中庸諺解」2 部の `alternative` の列にある読み「중용언해」に当たる |
 
 一覧のページの絞り込み欄も、同じ決まりで引けます。
 
-「鳥瞰図」は 2 件になり、旧字の「鳥瞰圖」が強調されます。
+「実録」で 6 件が出て、原文の題名の当たった所が強調されます。
 
-![CJK Search を足したあと、「鳥瞰図」で 2 件](/assets/images/ja/walkthrough/10-cjk-search.png)
+![CJK Search を足したあと、「実録」で 6 件](/assets/images/ja/walkthrough/10-cjk-search.png)
 
-「帝国大学」では、「帝國大學」と書かれた資料が当たります。
+「図譜」では、「圖譜」と書かれた題名も当たります。
 
-![「帝国大学」で「帝國大學」が当たる](/assets/images/ja/walkthrough/11-cjk-search-teikoku.png)
+![「図譜」で「圖譜」が当たる](/assets/images/ja/walkthrough/11-cjk-search-zuhu.png)
 
 ### 注意
 
-- **`zh-safe` ではなく `zh` にすると、日本語では別の字である組も同じ字になります。** 「面」と「麺」、「歴」と「暦」、「後」と「后」などです。日本語の資料では `zh` を使わないでください。中国語の資料が無いコレクションなら `variants: [ja]` で足ります。
-- `zh-safe` では、簡体字 1 字が繁体字の複数の字に当たるもの（「录」→「錄」「彔」など）は同じ字にしません。そのため「实录」では「實錄」に当たりません。
-- **読みは推測しません。**「とうきょう」では「東京」に当たりません。サンプルデータは、読みを `title_kana` の列に入れ、`config-search.csv` で `index` を `true`、`display` を `false` にしています。
+- **`zh-safe` は、すべての組を同じ字にするわけではありません。** 簡体字の「实录」は、ここでは 0 件です。1 字目は日本の「実」になりますが、「录」と「録」は `zh-safe` が同じ字にしない組の 1 つだからです。中国語のコレクションでは、繁体字と簡体字の組をすべて同じ字にする `variants: [ja, zh]` か `[zh]` にしてください（日本語では別の字である組も同じ字になります）。
+- **読みは推測しません。**「とうきょう」では「東京」に当たらず、「중용」では「中庸」に当たりません。サンプルデータは、ハングルの読みを `alternative` の列に入れ、`config-search.csv` で `index` を `true`、`display` を `false` にしています。かなやローマ字の読みも、同じやり方で入れられます。
+- 小倉文庫の題名の一部には、古いハングルの字が Unicode の私用領域の文字で入っています（もとのデータのとおりです）。多くの書体では四角で表示され、検索もできません。
 - CJK のメタデータの整え方と、できないことは、add-on の README に書いてあります。
 
 ## 2. Static IIIF
@@ -207,46 +206,37 @@ IIIF マニフェストがあれば、どの IIIF ビューアや道具でも、
 この add-on は、`objects/` に画像がある資料について、ビルドのときにマニフェストを作ります。
 元にするのは、今あるメタデータの CSV です。
 画像サーバも、CSV の新しい列も要りません。
-実際の処理は [static_iiif](https://github.com/nakamura196/static_iiif) という gem が行います。
+実際の処理は、[static_iiif](https://github.com/nakamura196/static_iiif) というライブラリの写しが行います。
+写しは add-on と一緒に `_plugins/static_iiif/` に入ります。ここでも `Gemfile` は変えません。
 
 ### 手順
 
 1. add-on をコピーします。
 
    ```
-   rsync -a --ignore-existing --exclude .git --exclude 'README*' --exclude LICENSE ../static-iiif_cb-add-on/ ./
+   rsync -a --ignore-existing --exclude .git --exclude '/README*' --exclude /CLAUDE.md --exclude /LICENSE ../static-iiif_cb-add-on/ ./
    ```
 
-   資料ページのレイアウト `iiif`（`_layouts/item/iiif.html`）、Universal Viewer の部品（`_includes/feature/iiif-viewer.html`）、任意で使う rake のタスクが入ります。
+   資料ページのレイアウト `iiif`（`_layouts/item/iiif.html`）、Universal Viewer の部品（`_includes/feature/iiif-viewer.html`）、`_plugins/static_iiif/` のライブラリ、任意で使う rake のタスク（`rakelib/generate_iiif.rake`）が入ります。
 
-2. `Gemfile` の最後に足します。
+2. サーバを起動し直します。
 
-   ```ruby
-   # static IIIF: manifests at build time (static-iiif_cb-add-on)
-   group :jekyll_plugins do
-     gem 'static_iiif', git: 'https://github.com/nakamura196/static_iiif.git', tag: 'v0.5.3', require: 'static_iiif/jekyll'
-   end
-   ```
-
-   この gem はまだ RubyGems に出していません。`tag` で版 0.5.3 に固定しています。
-   
-   CB-CSV のサイト（`_data/config-metadata.csv` があるサイト）では、`description`・`rightsstatement`・資料ページへの URL・サイトの提供者情報などが自動でマニフェストに入るため、`_config.yml` の変更は要りません（項目名の言語を指定したいときだけ、`static_iiif: manifests: language: ja` を `_config.yml` に足します）。
-
-3. サーバを起動し直します（`bundle install` のあと `bundle exec jekyll s`）。
+   `_config.yml` の変更は要りません。CB-CSV のサイトでは、説明、権利の表示、資料ページの URL、サイトの情報を、プラグインが CB-CSV の設定から取ります。
 
 ### 確かめる
 
+- 0 節の `Notice ... item/iiif` が出なくなります。
 - http://localhost:4000/iiif/3/local_gunpo09/manifest.json が、9 枚のキャンバスを持つマニフェストになっています。子の行 1 行が 1 枚で、CSV の順に並びます。
 - 資料ページ http://localhost:4000/items/local_gunpo09.html で、本が Universal Viewer に出ます。ビューアの下に、マニフェストへのリンクと、Mirador で開くボタンがあります。
-- `manifest` の列がある資料（残りの 58 件）も、同じレイアウトで、大学のマニフェストを表示します。
+- `manifest` の列がある資料（残りの 28 件）も、同じレイアウトで、大学のマニフェストを表示します。
 
 ![local_gunpo09 の資料ページ。9 枚の本が Universal Viewer に出る](/assets/images/ja/walkthrough/20-iiif-item.png)
 
 サイトは `127.0.0.1` ではなく `localhost` で開いてください。
 マニフェストにはサイトの完全な URL が入り、`jekyll s` は `http://localhost:4000` を使うからです。
 
-大学のサーバは、`localhost` のページからの読み込みを断ります。
-そのため手元では、残りの 58 件のビューアが空になります。
+大学のサーバは、`localhost` のページからのマニフェストの読み込みを断ります（403 Forbidden を返します）。
+そのため手元では、残りの 28 件のビューアがエラーになります。
 公開したサイトでは表示されます。
 手元でも見たいときは、`_includes/head/head.html` の `<meta charset="utf-8">` の次の行に、次の 1 行を足してください（`jekyll s` のときだけ効きます）。
 
@@ -256,7 +246,7 @@ IIIF マニフェストがあれば、どの IIIF ビューアや道具でも、
 
 ### 大きな画像を拡大できるようにする（任意）
 
-地図の `local_chokanzu` は大きな画像です。
+地図の `local_chokanzu` は 6000 × 4207 px です。
 この手順をしないと、ビューアは画像を丸ごと読み込みます。
 libvips のコマンド（macOS は `brew install vips`、Ubuntu は `apt-get install libvips-tools`）を入れて、次を実行します。
 
@@ -264,15 +254,16 @@ libvips のコマンド（macOS は `brew install vips`、Ubuntu は `apt-get in
 bundle exec rake generate_iiif
 ```
 
-メタデータの CSV の `object_location` に書かれている画像について、IIIF Image API の level 0 のファイル（決まった数種類の大きさと、4000 px を超える画像のタイル）が `objects/iiif/3/<名前>/` にできます（CSV に載っていないテンプレートのサンプル画像は飛ばします）。
-これもコミットします（CB-CSV の `.gitignore` には最初から `objects/` が入っているので、`.gitignore` から `objects/` の行を消してからコミットしてください）。
+メタデータの CSV の `object_location` に書かれている `objects/` の画像について、IIIF Image API の level 0 のファイル（決まった数種類の大きさと、4000 px を超える画像のタイル）が `objects/iiif/3/<名前>/` にできます（CSV に載っていない CB-CSV のサンプル画像は飛ばします）。
+ここでは 10 フォルダ、合わせて 5.4 MB になります。地図のタイルと、本の各ページの 5 種類の大きさです。
+これもコミットします（`.gitignore` については 5 節を見てください）。
 次のビルドから、マニフェストがこれを使います。
 
 ### 注意
 
 - **直すのは CSV です。マニフェストは直しません。** マニフェストはビルドのたびに作り直されます。
 - **公開の前に `_config.yml` の `url` を設定してください。** マニフェストに公開先の URL が入るようにするためです。
-- 画像がすでに別の IIIF サーバにある場合も使えます（`object_location` に `info.json` の URL を書く）。add-on の README を見てください。
+- 画像がすでに別の IIIF サーバにある場合も使えます（`object_location` に `info.json` の URL を書き、`bundle exec rake iiif_sizes` を実行します）。add-on の README を見てください。
 
 ## 3. Museum Theme
 
@@ -286,7 +277,7 @@ bundle exec rake generate_iiif
 1. add-on をコピーします。
 
    ```
-   rsync -a --ignore-existing --exclude .git --exclude 'README*' --exclude LICENSE ../museum-theme_cb-add-on/ ./
+   rsync -a --ignore-existing --exclude .git --exclude '/README*' --exclude /CLAUDE.md --exclude /LICENSE --exclude /MUSEUM-THEME.md ../museum-theme_cb-add-on/ ./
    ```
 
 2. テーマは全ページに関わるので、CB-CSV のもとのファイル 3 つに数行を書き足します。
@@ -317,8 +308,6 @@ bundle exec rake generate_iiif
          {% include museum-header.html %}
      ```
 
-     あわせて、同じ `_layouts/default.html` の先頭にある `<html lang="en"` を `<html lang="ja"` に替えます（または `_config.yml` に `lang: ja` を足します）。ページが日本語であることをブラウザに伝え、テーマの書体の選び方もこれに従います。
-
 3. `_data/theme.yml` に足します。
 
    ```yaml
@@ -326,8 +315,8 @@ bundle exec rake generate_iiif
    color-mode-toggle: true # light/dark switch in the menu
    ```
 
-   日本語の書体を使うときは、同じファイルの `font-cdn` で、Google Fonts の Noto Sans JP と Noto Serif JP を読み込みます（cb-ja-demo の `_data/theme.yml` を見てください）。
-   設定しなければ、端末の書体で表示されます。
+   テーマは、ページの言語（`<html lang>`）に合わせて書体を選びます。このサイトは英語なので、何も変わりません。日本語のサイトなら、`_config.yml` に `lang: ja` を足します。
+   Web フォントを使うときは、同じファイルの `font-cdn` を設定します（add-on の README を見てください）。設定しなければ端末の書体で表示されます。ここの CJK の文字は、それで問題なく表示されます。
 
 4. 任意: ミュージアム風のトップページ。`pages/index.md` の先頭（front matter）を次のようにします。
 
@@ -338,12 +327,13 @@ bundle exec rake generate_iiif
    permalink: /
    banner-featured-image: true
    search-examples:
-     - 鳥瞰図
-     - 实录
+     - 實錄
+     - 図譜
+     - 중용
    ---
    ```
 
-   大きな検索欄と検索語の例、時代ごとの入口（`era` の列から作ります）、資料の一覧が並びます。
+   大きな検索欄と検索語の例、資料の一覧が並びます。
 
    ![modern のまま home-museum にしたトップページ](/assets/images/ja/walkthrough/32-modern-home-museum.png)
 
@@ -352,7 +342,7 @@ bundle exec rake generate_iiif
 ### 確かめる
 
 - ヘッダーが 1 行になります。サイト名、メニュー、検索欄、月の形のボタンが並びます。ボタンを押すと暗い配色になり、ページを読み直しても暗いままです。
-- 一覧と検索のページの右上に「グリッド / リスト」の切り替えボタンが出ます。
+- 一覧と検索のページの右上に「Grid / List」の切り替えボタンが出ます。
 - `_data/theme.yml` を `theme-style: museum` にして起動し直すと、メニューの上に題名の帯が戻り、見出しが明朝系になります。
 - 手順 1 の検索・一覧のページと、手順 2 のビューアも、同じ見た目になります。
 
@@ -372,24 +362,22 @@ bundle exec rake generate_iiif
 
 テーマを外すときは、手順 2 の書き足しを元に戻します。
 
-## 4. 画面の多言語化
+## 4. 複数の言語にする
 
-ここまでで、メニュー（設定の CSV から）とメタデータは日本語になりました。
-ただし、CB-CSV のもとの画面の文言（ボタン、「Search Options」などの見出し）は英語のままです。
+ここまでで作ったサイトは、1 つの言語のサイトです。
+画面は英語で、英語の題名の隣に CJK の原文が並びます。
 
-この文言をどう訳すか、1 つのサイトを 2 か国語で作るにはどうするかは、CollectionBuilder のチームと相談しているところです。
-新しいテンプレートにするか、CB-Translate を更新するかを決めます。
-形が決まったら、この節を書きます。
-
-それまでは、cb-ja-demo が動く例の 1 つです。
-1 つのリポジトリから、日本語のサイト（`/`）と英語のサイト（`/en/`）を作っています。
+同じコレクションを、1 つのリポジトリから複数の画面の言語で作りたいとき（たとえば英語を `/`、日本語を `/ja/` に）は、CB-CSV の代わりに [CB-multilingual](https://github.com/nakamura196/cb-multilingual) のテンプレートから始めてください。
+CB-multilingual は CB-CSV を土台にしたテンプレートで、画面の文言を言語ごとに 1 つのファイル（`_data/locale/<言語>.yml`）に持ちます。
+この walkthrough の 3 つの add-on も、最初から入っています。
+0-2 節のサンプルデータは、CB-multilingual が試験に使っているものです。言語の足し方は、その `docs/localization.md` に書いてあります。
 
 ## 5. GitHub Pages で公開する
 
 GitHub Pages の「Deploy from a branch」のビルドは、決められた少数のプラグインしか動かしません。
 CB-CSV は、add-on が無くても自前のプラグイン（`_plugins/` の中。資料ページを作る `cb_page_gen` など）を使います。
 そのため、もとの CB-CSV でも、この方式では資料ページができません（CB-CSV の `docs/plugins.md` にも書かれています）。
-そこで、GitHub Actions でビルドします。add-on の gem も、同じビルドの中で動きます。
+そこで、GitHub Actions でビルドします。add-on のプラグインも `_plugins/` にあるので、同じビルドの中で動きます。
 （手元で `bundle exec jekyll build` して、できた `_site/` をふつうの Web サーバに置く方法もあります。）
 
 1. `_config.yml` で `url` と `baseurl` を設定します。例:
@@ -399,9 +387,14 @@ CB-CSV は、add-on が無くても自前のプラグイン（`_plugins/` の中
    baseurl: /my-collection
    ```
 
-2. リポジトリの Settings → Pages で、Source を「GitHub Actions」にします。
+2. CB-CSV の `.gitignore` は `objects/` を対象外にしています。
+   そのままでは、手元に画像がある 2 件の画像（と `rake generate_iiif` のファイル）がコミットされず、公開したサイトから欠けます。
+   `.gitignore` から `objects/` の行を消してください（その上のコメントにも、そう書いてあります）。
+   そのあと `git status` で、`objects/local_chokanzu.jpg` が出ることを確かめます。
 
-3. `.github/workflows/pages.yml` を作ります。
+3. リポジトリの Settings → Pages で、Source を「GitHub Actions」にします。
+
+4. `.github/workflows/pages.yml` を作ります。
 
    ```yaml
    name: Deploy to GitHub Pages
@@ -421,7 +414,7 @@ CB-CSV は、add-on が無くても自前のプラグイン（`_plugins/` の中
        runs-on: ubuntu-latest
        steps:
          - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-         - uses: ruby/setup-ruby@14594264cd68ce8a2345dd349bc3d138a4ef85c8 # v1.327.0
+         - uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
            with:
              ruby-version: "3.3"
              bundler-cache: true
@@ -444,18 +437,18 @@ CB-CSV は、add-on が無くても自前のプラグイン（`_plugins/` の中
    各 action は、版の名前（タグ）ではなくコミットの SHA で固定しています。
    タグは、後から別のコードに付け替えられることがあるためです。
 
-4. コミットして push します。ワークフローが終わったら `https://<あなたのアカウント>.github.io/my-collection/` を開き、検索、ビューアのある資料ページ、明暗の切り替えを確かめます。
+5. コミットして push します。ワークフローが終わったら `https://<あなたのアカウント>.github.io/my-collection/` を開き、検索、ビューアのある資料ページ、明暗の切り替えを確かめます。
 
 注意:
 
 - `JEKYLL_ENV: production` にすると、手順 2 の level 0 の画像ファイルが、リンクではなく本物のファイルとして書き出されます。
-- タイルはファイルの数が多くなります。GitHub Pages のサイトは 1 GB までです。本番用にビルドしたあと、`du -shL _site` で大きさを測ってください。
+- タイルはファイルの数が多くなります。GitHub Pages のサイトは 1 GB までです。本番用にビルドしたあと、`du -shL _site` で大きさを測ってください（このサイトは、タイルを含めて 52 MB でした）。
 
 ## 次に読むもの
 
 - 各 add-on の README: すべての設定、CJK のメタデータの整え方、自分のテーマの作り方。
-- [cb-ja-demo](https://nakamura196.github.io/cb-ja-demo/): 完成したサイト（日本語と英語）。
-- [cb-theme-test](https://nakamura196.github.io/cb-theme-test/): CB-CSV のデモデータに、テーマと静的 IIIF を入れたサイト。
+- [CB-multilingual](https://github.com/nakamura196/cb-multilingual)（[サイト](https://nakamura196.github.io/cb-multilingual/)）: 同じ add-on を、複数の画面の言語を持つテンプレートに入れたもの。
+- `_plugins/cjk_index/` と `_plugins/static_iiif/` のプラグイン、テーマのファイルは写しです。直したいところは、それぞれのリポジトリ（[cjk_index](https://github.com/nakamura196/cjk_index)、[static_iiif](https://github.com/nakamura196/static_iiif)、[cb-museum-theme](https://github.com/nakamura196/cb-museum-theme)）に送ってください。写しの更新のしかたは、各 add-on の README に書いてあります。
 
 文章: CC BY-SA 4.0。コードの例: MIT。
 {% endraw %}

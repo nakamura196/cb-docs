@@ -10,7 +10,7 @@ nav_order: 2
 この節は日本語版で足したものです（英語の原文はありません）。
 各アドオンの説明は、それぞれのリポジトリの README の冒頭をもとにしています。設定のすべては README を見てください。
 
-前半の 3 つ（日本語・CJK の資料のため）は、CB-CSV のリポジトリにファイルを足すだけで使えます。
+前半の 3 つ（日本語・CJK の資料のため）は、CB-CSV のリポジトリにファイルを足すだけで使えます。gem は要りません（ビルドのときに動くコードは `_plugins/` に同梱されています）。
 もとのファイルを上書きしません。書き足しが要る数行は、各 README の「既存ファイルへの変更」の節にまとめてあります。
 後半の 2 つ（ほかのシステムとつなぐため）は、`Gemfile` に gem を 1 行足して使います。
 
@@ -18,7 +18,7 @@ nav_order: 2
 
 CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語の設定で使っています。lunr は語の両端からラテン文字・数字以外の文字を取り除きます。漢字・かな・ハングルはすべて取り除かれるので、日本語・中国語・韓国語で検索すると、題名そのものを入れても **1 件も出ません**。一覧（Browse）ページの絞り込み欄は、書かれたとおりの文字列なら見つけますが、書き方の違うもの（旧字体と新字体、ひらがなとカタカナ、全角の英数字）は見つけません。
 
-このアドオンは、この 2 つを [cjk_index](https://github.com/nakamura196/cjk_index) gem（[RubyGems](https://rubygems.org/gems/cjk_index)）の規則に置き換えます。
+このアドオンは、この 2 つを [cjk_index](https://github.com/nakamura196/cjk_index) gem（[RubyGems](https://rubygems.org/gems/cjk_index)）の規則に置き換えます。その Jekyll プラグインの写しを `_plugins/` に同梱しているので、`Gemfile` は変えません。
 
 - **検索ページ**: サイトのビルド時に、`_data/config-search.csv` で `index` にした項目から検索用の索引を作ります。日中韓の文字は、項目のどこにあっても当たります（「大學」で「東京帝國大學」が当たる）。辞書は使いません。結果の一致箇所に印を付けます。
 - **一覧ページ**: 絞り込み欄の文字の比べ方を同じ規則にします。日付の範囲、並べ替え、ファセットは今までどおりです。
@@ -34,6 +34,7 @@ CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語
 | `_includes/js/lunr-cjk-js.html` | 検索ページのスクリプト。作っておいた索引を読み、元のページと同じ形で結果を出し、一致箇所に印を付ける |
 | `_layouts/browse-cjk.html` | 一覧ページのレイアウト。`browse` レイアウトに下のスクリプトを付けたもの |
 | `_includes/js/browse-cjk-js.html` | 一覧ページのスクリプト。CollectionBuilder 本体の `js/browse-js.html` をそのまま読み込み、絞り込み欄の文字の比べ方だけを日中韓に対応したものに差し替える |
+| `_plugins/cjk_index/` | サイトのビルドのときに検索の索引を作る。cjk_index gem の Jekyll プラグインの写しで、異体字の表とライセンスも含む（中の `README.md` を参照）。編集しない。更新はフォルダごと入れ替える |
 
 本体の `search`・`browse` レイアウトとそのスクリプトは変えません。元に戻すときは、ページごとに 1 行を戻すだけです。
 
@@ -51,7 +52,7 @@ CollectionBuilder は、ほかの機関が公開しているマニフェスト�
 - **大きな画像の拡大（任意）**。Rake タスクが [IIIF Image API](https://iiif.io/api/image/3.0/) のレベル 0 のファイル（決まった数種の大きさと、長辺 4000px を超える画像のタイル）を作ります。地図や絵巻をビューアで拡大できます。中身はただのファイルなので、GitHub Pages でもふつうの Web サーバでも置けます。
 - **ほかの IIIF サーバの画像**（図書館や大学のもの）も使えます。`object_location` に、その画像の `info.json` の URL を書きます。
 
-処理をしているのは [static_iiif](https://github.com/nakamura196/static_iiif) という gem の Jekyll プラグインと Rake タスクです。設定の一覧は、その README にあります。
+処理をしているのは [static_iiif](https://github.com/nakamura196/static_iiif) というライブラリの Jekyll プラグインと Rake タスクです。`_plugins/static_iiif/` に写してあるので、gem を入れる必要はありません。設定の一覧は、その README にあります。
 
 このアドオンに入っているもの:
 
@@ -59,7 +60,8 @@ CollectionBuilder は、ほかの機関が公開しているマニフェスト�
 | --- | --- |
 | `_layouts/item/iiif.html` | 資料ページのレイアウト。資料のマニフェストを Universal Viewer で表示し、ダウンロードのボタンを付ける |
 | `_includes/feature/iiif-viewer.html` | 任意のマニフェストを表示する Universal Viewer。資料ページでもふつうのページでも使える |
-| `rakelib/generate_iiif.rake` | `rake generate_iiif`。拡大用のレベル 0 の画像ファイルを作る（任意） |
+| `rakelib/generate_iiif.rake` | `rake generate_iiif`。拡大用のレベル 0 の画像ファイルを作る（任意）。`rake iiif_sizes`。ほかの IIIF サーバの画像の大きさを読む |
+| `_plugins/static_iiif/` | static_iiif ライブラリの写し。編集しない |
 
 README（日本語）: <https://github.com/nakamura196/static-iiif_cb-add-on/blob/main/README.ja.md>  
 README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readme>
@@ -86,6 +88,7 @@ README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readm
 | `_includes/color-mode-toggle.html` | メニューのライト／ダーク切り替えボタン |
 | `_includes/museum-header.html` | 全ページの上端。メニューとタイトルの帯を、見た目に合った順で出す |
 | `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名（modern）と切り替えボタンを足し、狭い画面のロゴを外したもの |
+| `_includes/museum-nav-extra.html` | メニューの帯の検索欄の後ろにある空きの枠。自分の項目（言語の切り替えなど）を置く |
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
 | `_layouts/home-museum.html` | 任意のトップページ。大きな検索欄、検索語の例、画像の一覧 |
 
