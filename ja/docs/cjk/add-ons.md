@@ -68,12 +68,9 @@ README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readm
 
 ## Museum Theme（ミュージアムテーマ）
 
-サイト全体の見た目を 2 種類から選べます。
+サイト全体の見た目は 1 種類です。白と紺。見出しはゴシック体。サイト名・メニュー・検索が 1 行に並びます。
 
-- **modern**: 白と紺。見出しはゴシック体。サイト名・メニュー・検索が 1 行に並ぶ
-- **museum**: 生成りの紙の色。見出しは明朝体。タイトルの帯がメニューの上に出る
-
-どちらにもダーク用の配色があります。メニューに切り替えボタンを出すこともできます（閲覧者が選ぶまでは OS の設定に従います）。
+ダーク用の配色もあります。メニューに切り替えボタンを出すこともできます（閲覧者が選ぶまでは OS の設定に従います）。
 スタイルは CB-CSV が使っている Bootstrap 5.3 の [CSS 変数](https://getbootstrap.com/docs/5.3/customize/css-variables/) を通して効くので、CollectionBuilder の部品（ボタン、モーダル、表、一覧・検索ページ）は、テンプレートを変えなくても配色に従います。
 フォントはページの言語で選ばれます。英語・日本語・中国語・韓国語の資料で同じテーマが使えます。
 フォントのファイルやライブラリは足しません。
@@ -82,12 +79,12 @@ README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readm
 
 | ファイル | 役割 |
 | --- | --- |
-| `_sass/_museum.scss` | museum の配色（`--museum-*` の変数）と部品のスタイル |
-| `_sass/_modern.scss` | modern の配色、ダークの配色、1 行のヘッダー、資料ページの組み方 |
-| `_includes/head/color-mode.html` | ページを描く前に、見た目（`data-style`）、ライト／ダーク、格子／リストの表示を決める（ダークのページが一瞬白く光らないように） |
+| `_sass/_museum.scss` | 土台のスタイル。部品、余白、`--museum-*` の変数 |
+| `_sass/_modern.scss` | 見た目そのもの。配色、ダークの配色、1 行のヘッダー、資料ページの組み方 |
+| `_includes/head/color-mode.html` | ページを描く前に、見た目（`data-style="modern"`）、ライト／ダーク、格子／リストの表示を決める（ダークのページが一瞬白く光らないように） |
 | `_includes/color-mode-toggle.html` | メニューのライト／ダーク切り替えボタン |
-| `_includes/museum-header.html` | 全ページの上端。メニューとタイトルの帯を、見た目に合った順で出す |
-| `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名（modern）と切り替えボタンを足し、狭い画面のロゴを外したもの |
+| `_includes/museum-header.html` | 全ページの上端。メニュー、続けてタイトルの帯を出す |
+| `_includes/museum-nav.html` | テーマのメニューの帯。CB-CSV の `collection-nav.html` の写しに、サイト名と切り替えボタンを足し、狭い画面のロゴを外したもの |
 | `_includes/museum-nav-extra.html` | メニューの帯の検索欄の後ろにある空きの枠。自分の項目（言語の切り替えなど）を置く |
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
 | `_layouts/home-museum.html` | 任意のトップページ。大きな検索欄、検索語の例、画像の一覧 |
