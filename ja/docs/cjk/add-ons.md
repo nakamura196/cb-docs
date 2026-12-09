@@ -22,7 +22,7 @@ CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語
 
 - **検索ページ**: サイトのビルド時に、`_data/config-search.csv` で `index` にした項目から検索用の索引を作ります。日中韓の文字は、項目のどこにあっても当たります（「大學」で「東京帝國大學」が当たる）。辞書は使いません。結果の一致箇所に印を付けます。
 - **一覧ページ**: 絞り込み欄の文字の比べ方を同じ規則にします。日付の範囲、並べ替え、ファセットは今までどおりです。
-- **両方に共通**: 書き方の違う文字を同じとみなします。旧字体と新字体（圖 / 図）、ひらがなとカタカナ、全角と半角、「々」。繁体字と簡体字、古いハングルも足せます（[異体字の扱い](https://github.com/nakamura196/cjk-search_cb-add-on/blob/main/README.ja.md#異体字の扱い)）。英語などもそのまま使えます。最後の語は前方一致になり、5 文字以上の語は 1 文字の打ち間違いを許します。
+- **両方に共通**: 書き方の違う文字を同じとみなします。旧字体と新字体（圖 / 図）、ひらがなとカタカナ、全角と半角、「々」。繁体字と簡体字、古いハングルも足せます（[異体字の扱い](https://github.com/CollectionBuilder/cjk-search_cb-add-on/blob/main/README.ja.md#異体字の扱い)）。英語などもそのまま使えます。最後の語は前方一致になり、5 文字以上の語は 1 文字の打ち間違いを許します。
 
 [違いを試す](https://nakamura196.github.io/cb-ja-demo/compare.html)（同じデータを元の検索と cjk_index で並べたもの）。[2 分の動画](https://www.youtube.com/watch?v=B1PO2l3iPHo)もあります。
 
@@ -38,8 +38,8 @@ CollectionBuilder の検索ページは [lunr.js](https://lunrjs.com/) を英語
 
 本体の `search`・`browse` レイアウトとそのスクリプトは変えません。元に戻すときは、ページごとに 1 行を戻すだけです。
 
-README（日本語）: <https://github.com/nakamura196/cjk-search_cb-add-on/blob/main/README.ja.md>  
-README（English）: <https://github.com/nakamura196/cjk-search_cb-add-on#readme>
+README（日本語）: <https://github.com/CollectionBuilder/cjk-search_cb-add-on/blob/main/README.ja.md>  
+README（English）: <https://github.com/CollectionBuilder/cjk-search_cb-add-on#readme>
 
 ## Static IIIF（静的 IIIF）
 
@@ -63,8 +63,8 @@ CollectionBuilder は、ほかの機関が公開しているマニフェスト�
 | `rakelib/generate_iiif.rake` | `rake generate_iiif`。拡大用のレベル 0 の画像ファイルを作る（任意）。`rake iiif_sizes`。ほかの IIIF サーバの画像の大きさを読む |
 | `_plugins/static_iiif/` | static_iiif ライブラリの写し。編集しない |
 
-README（日本語）: <https://github.com/nakamura196/static-iiif_cb-add-on/blob/main/README.ja.md>  
-README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readme>
+README（日本語）: <https://github.com/CollectionBuilder/static-iiif_cb-add-on/blob/main/README.ja.md>  
+README（English）: <https://github.com/CollectionBuilder/static-iiif_cb-add-on#readme>
 
 ## Museum Theme（ミュージアムテーマ）
 
@@ -92,8 +92,8 @@ README（English）: <https://github.com/nakamura196/static-iiif_cb-add-on#readm
 | `_includes/view-mode-toggle.html` | 一覧と検索のページの、格子／リストの切り替えボタン |
 | `_layouts/home-museum.html` | 任意のトップページ。大きな検索欄、検索語の例、画像の一覧 |
 
-README（日本語）: <https://github.com/nakamura196/museum-theme_cb-add-on/blob/main/README.ja.md>  
-README（English）: <https://github.com/nakamura196/museum-theme_cb-add-on#readme>
+README（日本語）: <https://github.com/CollectionBuilder/museum-theme_cb-add-on/blob/main/README.ja.md>  
+README（English）: <https://github.com/CollectionBuilder/museum-theme_cb-add-on#readme>
 
 ## Static OAI-PMH
 
