@@ -30,7 +30,7 @@ CollectionBuilder は英語の資料を前提に作られています。
 |---|---|---|
 | CJK Search | 日本語・中国語・韓国語の文字で引ける検索。旧字と新字（「帝國大學」と「帝国大学」）、かなとカナも同じものとして引けます | [cjk-search_cb-add-on](https://github.com/CollectionBuilder/cjk-search_cb-add-on) |
 | Static IIIF | ビルドのときにメタデータの CSV から IIIF マニフェストを作り、Universal Viewer で見せます。画像サーバは要りません | [static-iiif_cb-add-on](https://github.com/CollectionBuilder/static-iiif_cb-add-on) |
-| Museum Theme | 美術館風のトップページを含む 2 種類の見た目と、ライト／ダークの切り替え | [museum-theme_cb-add-on](https://github.com/CollectionBuilder/museum-theme_cb-add-on) |
+| Museum Theme | サイト全体の新しい見た目、美術館風のトップページ、ライト／ダークの切り替え | [museum-theme_cb-add-on](https://github.com/CollectionBuilder/museum-theme_cb-add-on) |
 
 2 の画面の多言語化は、テンプレート [CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual) で行います。
 画面の文言を言語ごとのファイルに分け、日本語と英語のように複数の言語のサイトを一度に作ります。上の 3 つのアドオンも入っています。
@@ -73,7 +73,7 @@ Omeka S で使われることの多いモジュールと、その代わりにな
 
 ## 使用例
 
-- [CB-multilingual](https://collectionbuilder.github.io/cb-multilingual/)（[リポジトリ](https://github.com/CollectionBuilder/cb-multilingual)）: 英語と日本語の 2 か国語のテンプレート。3 つのアドオンと、CJK の試験用の資料 30 件（[ウォークスルー]({{ '/ja/docs/cjk/walkthrough/' | relative_url }})の題材）が入っています
+- [CB-multilingual](https://collectionbuilder.github.io/cb-multilingual/)（[リポジトリ](https://github.com/CollectionBuilder/cb-multilingual)）: 英語と日本語の 2 か国語のテンプレート。3 つのアドオンと、デモの資料（CB-CSV の Idaho の資料と、CJK の試験用の資料 11 件。[ウォークスルー]({{ '/ja/docs/cjk/walkthrough/' | relative_url }})の題材）が入っています
 - [cb-ja-demo](https://nakamura196.github.io/cb-ja-demo/)（[リポジトリ](https://github.com/nakamura196/cb-ja-demo)）: 東京大学の資料 60 件。日本語・中国語・韓国語を含み、3 つのアドオンをすべて使っています。日本語と英語の 2 か国語のサイトです
 - [cb-theme-test](https://nakamura196.github.io/cb-theme-test/): CB-CSV のデモデータ（英語）に、Museum Theme と Static IIIF を入れたサイトです
 
