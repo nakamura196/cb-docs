@@ -22,7 +22,7 @@ CB-CSV のもとのファイルに書き足す数行は、各手順の中に書�
 所要時間は 1 時間ほどです。
 CB-CSV の基本（メタデータの CSV、`_config.yml`、Jekyll でのビルド）を知っている人を想定しています。
 
-題材は、[CB-multilingual](https://github.com/nakamura196/cb-multilingual) のテンプレートのデモのデータです（[公開中のデモ](https://nakamura196.github.io/cb-multilingual/)と同じ資料です）。
+題材は、[CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual) のテンプレートのデモのデータです（[公開中のデモ](https://collectionbuilder.github.io/cb-multilingual/)と同じ資料です）。
 CB-CSV のデモの資料（アイダホ大学）15 件に、東京大学デジタルアーカイブズの資料 11 件を足したものです。
 東京大学の 11 件は、英語の題名・説明に加えて、中国語・日本語・韓国語の原文が別の列に入っています。
 その画像の多くは大学の IIIF サーバにあり、2 件だけはリポジトリの中に画像があります。
@@ -48,10 +48,10 @@ GitHub で [CB-CSV のテンプレート](https://github.com/CollectionBuilder/c
 
 ```
 git clone https://github.com/<あなたのアカウント>/my-collection.git
-git clone https://github.com/nakamura196/cb-multilingual.git
-git clone https://github.com/nakamura196/cjk-search_cb-add-on.git
-git clone https://github.com/nakamura196/static-iiif_cb-add-on.git
-git clone https://github.com/nakamura196/museum-theme_cb-add-on.git
+git clone https://github.com/CollectionBuilder/cb-multilingual.git
+git clone https://github.com/CollectionBuilder/cjk-search_cb-add-on.git
+git clone https://github.com/CollectionBuilder/static-iiif_cb-add-on.git
+git clone https://github.com/CollectionBuilder/museum-theme_cb-add-on.git
 cd my-collection
 ```
 
@@ -369,7 +369,7 @@ bundle exec rake generate_iiif
 ここまでで作ったサイトは、1 つの言語のサイトです。
 画面は英語で、英語の題名の隣に CJK の原文が並びます。
 
-同じコレクションを、1 つのリポジトリから複数の画面の言語で作りたいとき（たとえば英語を `/`、日本語を `/ja/` に）は、CB-CSV の代わりに [CB-multilingual](https://github.com/nakamura196/cb-multilingual) のテンプレートから始めてください。
+同じコレクションを、1 つのリポジトリから複数の画面の言語で作りたいとき（たとえば英語を `/`、日本語を `/ja/` に）は、CB-CSV の代わりに [CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual) のテンプレートから始めてください。
 CB-multilingual は CB-CSV を土台にしたテンプレートで、画面の文言を言語ごとに 1 つのファイル（`_data/locale/<言語>.yml`）に持ちます。
 この walkthrough の 3 つの add-on も、最初から入っています。
 0-2 節のサンプルデータは、CB-multilingual のデモのデータそのものです。言語の足し方は、その `docs/localization.md` に書いてあります。
@@ -449,7 +449,7 @@ CB-CSV は、add-on が無くても自前のプラグイン（`_plugins/` の中
 ## 次に読むもの
 
 - 各 add-on の README: すべての設定、CJK のメタデータの整え方、自分のテーマの作り方。
-- [CB-multilingual](https://github.com/nakamura196/cb-multilingual)（[サイト](https://nakamura196.github.io/cb-multilingual/)）: 同じ add-on を、複数の画面の言語を持つテンプレートに入れたもの。
+- [CB-multilingual](https://github.com/CollectionBuilder/cb-multilingual)（[サイト](https://collectionbuilder.github.io/cb-multilingual/)）: 同じ add-on を、複数の画面の言語を持つテンプレートに入れたもの。
 - `_plugins/cjk_index/` と `_plugins/static_iiif/` のプラグイン、テーマのファイルは写しです。直したいところは、それぞれのリポジトリ（[cjk_index](https://github.com/nakamura196/cjk_index)、[static_iiif](https://github.com/nakamura196/static_iiif)、[cb-museum-theme](https://github.com/nakamura196/cb-museum-theme)）に送ってください。写しの更新のしかたは、各 add-on の README に書いてあります。
 
 文章: CC BY-SA 4.0。コードの例: MIT。
