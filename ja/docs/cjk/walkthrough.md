@@ -27,6 +27,15 @@ CB-CSV のデモの資料（アイダホ大学）15 件に、東京大学デジ�
 東京大学の 11 件は、英語の題名・説明に加えて、中国語・日本語・韓国語の原文が別の列に入っています。
 その画像の多くは大学の IIIF サーバにあり、2 件だけはリポジトリの中に画像があります。
 
+## 動画で見る
+
+この手順を、画面を見ながら通しで説明した動画です（約 5 分、日本語の音声と字幕つき）。
+コマンドの全文と細かい注意は、下の各節にあります。
+
+<div class="video-embed">
+<iframe src="https://www.youtube-nocookie.com/embed/OK6sVx6S5Oc" title="CollectionBuilder に 3 つのアドオンを足す手順" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+</div>
+
 ## 0. 準備
 
 ### 0-1. プロジェクトを作り、ファイルをそろえる
@@ -188,7 +197,15 @@ CJK の文字は、項目の中のどこにあっても当たります。
 | 소학 | 1 | ハングル。同じ資料の「소학언초」に当たる |
 | 중용 | 1 | ハングル。「中庸諺解」の `alternative` の列にある読み「중용언해」に当たる |
 
-一覧のページの絞り込み欄も、同じ決まりで引けます。
+一覧のページの絞り込み欄も、同じ決まりで文字を比べます。
+ただし、見るのは題名と、`_data/config-browse.csv` にある列だけです。
+ここまでの手順のままでは原文の題名（`title_original`）が入っていないので、「図譜」は 0 件になります。
+一覧でも原文の題名で引きたいときは、`_data/config-browse.csv` の最後に次の 1 行を足して、サーバを起動し直してください。「図譜」で 3 件が出ます。
+資料のカードの見た目は変わりません。絞り込みと並べ替えの項目に「Original Title」が増えます。
+
+```
+title_original,Original Title,,true,,
+```
 
 「実録」で 1 件が出て、原文の題名の当たった所が強調されます。
 
